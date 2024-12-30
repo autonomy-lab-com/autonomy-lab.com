@@ -82,9 +82,9 @@ document.addEventListener('DOMContentLoaded', function () {
         e.preventDefault(); // Prevent the default form submission
 
         // Validate anti-bot question
-        const humanCheckInput = document.getElementById('human-check');
+        const humanCheckInput = document.getElementById('humanCheck');
         if (humanCheckInput.value.trim() !== '5') {
-            statusMessage.innerText = "Incorrect answer to the anti-bot question.";
+            statusMessage.innerText = "Incorrect answer to the anti-bot question..";
             statusMessage.style.color = "red";
             return;
         }

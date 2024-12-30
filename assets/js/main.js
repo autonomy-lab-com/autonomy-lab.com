@@ -65,3 +65,11 @@
 				});
 
 })(jQuery);
+
+document.querySelector('form').addEventListener('submit', function (e) {
+    const humanCheck = document.getElementById('human-check').value.trim();
+    if (humanCheck !== '5') {
+        e.preventDefault(); // Prevent form submission
+        alert('Incorrect answer to the anti-bot question.');
+    }
+});

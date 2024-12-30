@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', function () {
         })
             .then(response => {
                 if (response.ok) {
-                    return response.json();
+                    return;
                 } else {
                     throw new Error("Failed to submit the form.");
                 }

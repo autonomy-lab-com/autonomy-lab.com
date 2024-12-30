@@ -66,10 +66,64 @@
 
 })(jQuery);
 
-document.querySelector('form').addEventListener('submit', function (e) {
-    const humanCheck = document.getElementById('human-check').value.trim();
-    if (humanCheck !== '5') {
-        e.preventDefault(); // Prevent form submission
-        alert('Incorrect answer to the anti-bot question.');
-    }
+// document.querySelector('form').addEventListener('submit', function (e) {
+//     const humanCheck = document.getElementById('human-check').value.trim();
+//     if (humanCheck !== '5') {
+//         e.preventDefault(); // Prevent form submission
+//         alert('Incorrect answer to the anti-bot question.');
+//     }
+// });
+
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('contact-form');
+    const statusMessage = document.getElementById('status-message');
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault(); // Prevent the default form submission
+
+        // Validate anti-bot question
+        const humanCheckInput = document.getElementById('human-check');
+        if (humanCheckInput.value.trim() !== '5') {
+            statusMessage.innerText = "Incorrect answer to the anti-bot question.";
+            statusMessage.style.color = "red";
+            return;
+        }
+
+        // Collect form data
+        const formData = new FormData(form);
+
+        // Convert to JSON
+        const jsonData = {};
+        formData.forEach((value, key) => {
+            jsonData[key] = value;
+        });
+
+        // Send POST request
+        fetch(form.action, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(jsonData),
+        })
+            .then(response => {
+                if (response.ok) {
+                    return response.json();
+                } else {
+                    throw new Error("Failed to submit the form.");
+                }
+            })
+            .then(data => {
+                // Update the page after successful submission
+                form.reset(); // Reset the form
+                statusMessage.innerText = "Thank you for contacting us! We'll get back to you soon.";
+                statusMessage.style.color = "green";
+            })
+            .catch(error => {
+                // Handle errors
+                statusMessage.innerText = "An error occurred while submitting the form. Please try again later.";
+                statusMessage.style.color = "red";
+                console.error("Error:", error);
+            });
+    });
 });

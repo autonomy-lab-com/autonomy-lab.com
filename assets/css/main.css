@@ -1416,6 +1416,20 @@ input, select, textarea {
 		.image.left {
 			float: left;
 			margin: 0 2em 2em 0;
+			width: 30%; /* Set a fixed width */
+			height: 0;
+			padding-top: 25%; /* Maintain aspect ratio (square in this case) */
+			overflow: hidden;
+			position: relative; /* Needed for absolute positioning of the image */
+		}
+		
+		.image.left img {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
 		}
 
 		.image.centered {
@@ -1936,6 +1950,10 @@ input, select, textarea {
 			color: #fff;
 		}
 
+		#logo {
+			color: #FDBC49;
+		}
+
 /* Footer */
 
 	#footer {
@@ -2116,7 +2134,7 @@ input, select, textarea {
 					text-transform: uppercase;
 					font-weight: 800;
 					letter-spacing: 0.04em;
-					color: #fff;
+					color: #FDBC49;
 					line-height: 44px;
 					text-align: center;
 				}

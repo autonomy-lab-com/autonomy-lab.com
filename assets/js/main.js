@@ -77,6 +77,7 @@
 document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('contact-form');
     const statusMessage = document.getElementById('status-message');
+    if (!form) return; // only the Contact page has the form
 
     form.addEventListener('submit', function (e) {
         e.preventDefault(); // Prevent the default form submission
@@ -92,19 +93,13 @@ document.addEventListener('DOMContentLoaded', function () {
         // Collect form data
         const formData = new FormData(form);
 
-        // Convert to JSON
-        const jsonData = {};
-        formData.forEach((value, key) => {
-            jsonData[key] = value;
-        });
-
-        // Send POST request
-        fetch(form.action, {
+        // Send to Netlify Forms (URL-encoded POST to the site root, with form-name)
+        fetch("/", {
             method: "POST",
             headers: {
-                "Content-Type": "application/json",
+                "Content-Type": "application/x-www-form-urlencoded",
             },
-            body: JSON.stringify(jsonData),
+            body: new URLSearchParams(formData).toString(),
         })
             .then(response => {
                 if (response.ok) {

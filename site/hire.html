@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hire controls technicians — Autonomy Lab</title>
+<meta name="description" content="Employers: tell us the controls, BAS or industrial technician role you need. Technicians: tell us what you know and we'll match you with employers.">
+<link rel="icon" href="/images/alab_logo.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="es" href="https://autonomy-lab.com/es/contratar">
+</head>
+<body>
+<div class="draft">Draft for review — not the live site yet</div>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/images/alab_logo_cat.png" alt="" width="46" height="34">Autonomy <span>Lab</span></a>
+<nav class="nav" aria-label="Main"><a href="/training">Training</a><a href="/hire" aria-current="page">Hire</a><a href="/engineering">Engineering</a><a href="/about">About</a><a href="/contact">Contact</a><a class="lang" href="/es/contratar" hreflang="es">Español</a></nav>
+</div></header>
+<main>
+<section class="page-hero"><div class="wrap"><h1>Hire or get hired</h1><p>We connect employers who need controls skills with technicians we have trained or worked with.</p></div></section>
+<section><div class="wrap two">
+<div><h2>For employers</h2><p class="lead">Need controls, building-automation or industrial technicians? Tell us about the role. We'll come back with candidates who fit, including bilingual technicians.</p>
+<ul class="checks"><li>Candidates screened on real control fundamentals, not just keywords.</li><li>English and Spanish speakers.</li><li>Tampa Bay area and remote roles.</li></ul></div>
+<form class="card" name="employer" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="employer">
+<p class="hidden"><label>Leave this empty: <input name="bot-field"></label></p>
+<div class="row2"><div class="field"><label for="company">Company</label><input id="company" name="company" type="text" required></div><div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" required></div></div><div class="row2"><div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required></div><div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel"></div></div><div class="row2"><div class="field"><label for="location">Location of the job</label><input id="location" name="location" type="text"></div><div class="field"><label for="openings">Number of openings</label><input id="openings" name="openings" type="number"></div></div><div class="field"><label for="roles">Role(s) and key skills</label><textarea id="roles" name="roles" required></textarea></div><div class="field"><label for="languages">Languages needed</label><select id="languages" name="languages"><option>English</option><option>Spanish</option><option>Both</option><option>No preference</option></select></div>
+<button class="btn dark" type="submit">Send the role</button>
+
+</form></div></section>
+<section class="soft"><div class="wrap two">
+<div><h2>For technicians</h2><p class="lead">Looking for controls work, or want to move into it? Tell us what you know. We'll contact you when a role fits, and point you to training that closes any gaps.</p>
+<p class="small">We use your details only to match you with roles and contact you. We don't sell them, and we'll delete them when you ask at <a href="mailto:jobs@autonomy-lab.com">jobs@autonomy-lab.com</a>. See our <a href="/privacy/website">privacy policy</a>.</p></div>
+<form class="card" name="candidate" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="candidate">
+<p class="hidden"><label>Leave this empty: <input name="bot-field"></label></p>
+<div class="row2"><div class="field"><label for="name">Name</label><input id="name" name="name" type="text" required></div><div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required></div></div><div class="row2"><div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel"></div><div class="field"><label for="city">City</label><input id="city" name="city" type="text"></div></div><div class="row2"><div class="field"><label for="experience">Years in the trade</label><input id="experience" name="experience" type="number"></div><div class="field"><label for="languages">Languages</label><select id="languages" name="languages"><option>English</option><option>Spanish</option><option>Both</option></select></div></div><div class="field"><label for="areas">What do you work on?</label><textarea id="areas" name="areas"></textarea><div class="hint">For example: HVAC service, BAS installation, PLC, VFDs, industrial maintenance, electrical</div></div>
+<button class="btn dark" type="submit">Send my details</button>
+
+</form></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div><strong>Autonomy Lab</strong><br>Controls training, technician placement and engineering.<br>Tampa Bay area, Florida · <a href="mailto:hello@autonomy-lab.com">hello@autonomy-lab.com</a></div><nav><a href="/training">Training</a><a href="/hire">Hire</a><a href="/engineering">Engineering</a><a href="/privacy/website">Privacy</a><a href="/privacy/">App privacy</a></nav></div></footer>
+</body>
+</html>

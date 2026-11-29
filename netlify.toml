@@ -1,0 +1,24 @@
+# Netlify reads this file on every deploy.
+# Only the site/ folder is published; everything else in the repo (README, notes) stays private to GitHub.
+
+[build]
+  publish = "site"
+  command = ""
+
+# Old URLs from the 2024 site
+[[redirects]]
+  from = "/services"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/projects"
+  to = "/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"

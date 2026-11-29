@@ -8,12 +8,12 @@
 # Old URLs from the 2024 site
 [[redirects]]
   from = "/services"
-  to = "/engineering"
+  to = "/"
   status = 301
 
 [[redirects]]
   from = "/projects"
-  to = "/engineering"
+  to = "/"
   status = 301
 
 [[headers]]

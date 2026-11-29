@@ -1,6 +1,6 @@
 # autonomy-lab.com
 
-Website for Autonomy Lab: controls training, technician placement and engineering.
+Website for Autonomy Lab: controls training and technician placement.
 
 ## How it works
 - Plain HTML and one stylesheet (`site/assets/site.css`). No build step.

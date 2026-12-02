@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoevaluación de controles — Autonomy Lab</title>
+<meta name="description" content="Autoevaluación gratis de cinco minutos sobre fundamentos de controles: lazos, señales, BACnet y Modbus, secuencias, lógica y diagnóstico de fallas.">
+<link rel="icon" href="/images/alab_logo.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="en" href="https://autonomy-lab.com/self-check">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/es/"><img src="/images/alab_logo_cat.png" alt="" width="46" height="34"><span>Autonomy <b>Lab</b></span></a>
+<nav class="nav" aria-label="Main"><a href="/es/formacion">Formación</a><a href="/es/contratar">Contratar</a><a href="/es/acerca">Acerca</a><a href="/es/contacto">Contacto</a><a class="lang" href="/self-check" hreflang="en">English</a></nav>
+</div></header>
+<main>
+<section class="page-hero"><div class="wrap"><h1>Autoevaluación de controles</h1><p>Dieciocho preguntas cortas sobre los fundamentos: lazos, señales, protocolos, secuencias, lógica y diagnóstico de fallas. Unos cinco minutos. Gratis, y sin registrarte para ver tu resultado.</p></div></section>
+<section><div class="wrap">
+<!-- El cuestionario lo dibuja /assets/self-check.js. Las preguntas están en /assets/self-check-questions.json. -->
+<div id="quiz" class="quiz" data-lang="es"><noscript>Esta autoevaluación necesita JavaScript. Actívalo en tu navegador o <a href="/es/contacto">envíanos un mensaje</a>.</noscript></div>
+</div></section>
+<section class="soft"><div class="wrap two">
+<div><h2>¿Quieres reforzar lo que falta?</h2><p class="lead">Muy pronto habrá un taller en el área de Tampa. Termina la autoevaluación y podrás enviarnos tu resultado, para saber qué temas cubrir y avisarte cuando se haga.</p><p class="small">Tus respuestas se quedan en tu navegador. Solo recibimos tu resultado si envías el formulario.</p></div>
+<!-- El script lo muestra al terminar. Es un formulario normal de Netlify; usa el mismo nombre
+     ("self-check") que la página en inglés para que todos los resultados lleguen juntos. -->
+<form class="card" id="quiz-form" name="self-check" method="POST" action="/es/gracias" data-netlify="true" netlify-honeypot="bot-field" hidden>
+<input type="hidden" name="form-name" value="self-check">
+<p class="hidden"><label>Deja esto vacío: <input name="bot-field"></label></p>
+<input type="hidden" name="score"><input type="hidden" name="topics"><input type="hidden" name="missed"><input type="hidden" name="bank-version"><input type="hidden" name="page-language" value="Español">
+<h3>Envíanos tu resultado</h3>
+<div class="row2"><div class="field"><label for="name">Nombre</label><input id="name" name="name" type="text" required></div><div class="field"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" required></div></div><div class="row2"><div class="field"><label for="phone">Teléfono (opcional)</label><input id="phone" name="phone" type="tel"></div><div class="field"><label for="language">Idioma preferido</label><select id="language" name="language"><option>Español</option><option>English</option><option value="Either">Cualquiera</option></select></div></div><div class="field"><label for="role">¿A qué te dedicas hoy?</label><input id="role" name="role" type="text"><div class="hint">Por ejemplo: técnico de servicio HVAC, instalador de BAS, electricista de mantenimiento</div></div>
+<button class="btn dark" type="submit">Enviar mi resultado y recibir avisos</button>
+<p class="small">Usamos estos datos solo para contactarte sobre la formación. Consulta nuestra <a href="/privacy/website">política de privacidad (en inglés)</a>.</p>
+</form></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div><strong>Autonomy Lab</strong><br>Formación en controles y colocación de técnicos.<br>Área de Tampa Bay, Florida · <a href="mailto:hello@autonomy-lab.com">hello@autonomy-lab.com</a></div><nav><a href="/es/formacion">Formación</a><a href="/es/contratar">Contratar</a><a href="/privacy/website">Privacidad (EN)</a></nav></div></footer>
+<script src="/assets/self-check.js" defer></script>
+</body>
+</html>

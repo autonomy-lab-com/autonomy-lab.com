@@ -1,6 +1,6 @@
 # autonomy-lab.com
 
-Website for Autonomy Lab: controls training and technician placement.
+Website for Autonomy Lab: controls training and career help for technicians.
 
 ## How it works
 - Plain HTML and one stylesheet (`site/assets/site.css`). No build step.
@@ -15,15 +15,15 @@ Submissions appear in Netlify > Forms and are emailed to lab.autonomy@gmail.com.
 | Form name | Page(s) | Purpose |
 |---|---|---|
 | `intro-session` | /training, /es/formacion | Sign-ups for the free sessions |
-| `employer` | /hire, /es/contratar | Employers describing a role |
-| `candidate` | /hire, /es/contratar | Technicians looking for work |
+| `candidate` | /career-help, /es/carrera | Technicians asking for career help (resume review) |
 | `contact` | /contact, /es/contacto | General messages |
 | `self-check` | /self-check, /es/autoevaluacion | Self-check score, sent only if the person chooses to |
 
-`intro-session` and `self-check` have an optional `job-contact` checkbox (value `yes`). Only people who ticked it, or who
-sent the `candidate` form, may be contacted about jobs. Never share anyone's details with an employer without asking them first.
+`intro-session` and `self-check` have an optional `career-help` checkbox (value `yes`; named `job-contact` before Dec 4 2026).
+Only people who ticked it, or who sent the `candidate` form, get career-help follow-up. The site doesn't advertise to employers
+for now (the `employer` form and /hire were retired Dec 2026). Never share anyone's details with an employer without asking them first.
 
-Candidate and employer data is personal data: keep it in Netlify/email or the private tracker sheet, never in this repo.
+Candidate data is personal data: keep it in Netlify/email or the private tracker sheet, never in this repo.
 
 ## Self-check quiz
 - Pages: `/self-check` and `/es/autoevaluacion`. Engine: `site/assets/self-check.js` (the format is documented at the top of that file).

@@ -74,6 +74,9 @@ form.card { padding: 28px; }
 }
 .field textarea { min-height: 110px; resize: vertical; }
 .field .hint { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.field.check label { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
+.field.check input { width: 18px; height: 18px; padding: 0; margin: 2px 0 0; flex: none; accent-color: var(--green); }
+.field.check .hint { margin-left: 28px; }
 .row2 { display: grid; gap: 0 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .hidden { display: none; }
 .small { font-size: 14px; color: var(--muted); }

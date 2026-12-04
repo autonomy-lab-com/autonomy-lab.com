@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-02-draft",
+  "version": "2026-12-04",
   "perTopic": 3,
   "topics": [
     { "id": "loops", "en": "Control loops", "es": "Lazos de control" },
@@ -221,14 +221,14 @@
     {
       "id": "troubleshooting-2", "topic": "troubleshooting", "answer": 2,
       "en": {
-        "q": "On an RS-485 trunk with 20 devices, everything past a certain point is offline. What is the fastest way to find the fault?",
+        "q": "On an RS-485 trunk with 20 devices, no device answers at all. What is the fastest way to find the fault?",
         "options": ["Replace the devices one at a time from the start", "Reload the program in every controller", "Split the trunk at the middle and test each half", "Raise the baud rate"],
-        "why": "Splitting the problem in half each time finds the bad section in a few steps instead of checking every device."
+        "why": "One shorted pair or one faulty device can take down a whole RS-485 trunk. Disconnect half the trunk and see whether the other half comes back; repeating that finds the bad section in a few steps instead of checking every device."
       },
       "es": {
-        "q": "En una troncal RS-485 con 20 dispositivos, todo lo que está después de cierto punto aparece fuera de línea. ¿Cuál es la forma más rápida de encontrar la falla?",
+        "q": "En una troncal RS-485 con 20 dispositivos, ningún dispositivo responde. ¿Cuál es la forma más rápida de encontrar la falla?",
         "options": ["Reemplazar los dispositivos uno por uno desde el inicio", "Recargar el programa en todos los controladores", "Dividir la troncal por la mitad y probar cada mitad", "Aumentar la velocidad en baudios"],
-        "why": "Dividir el problema a la mitad cada vez encuentra el tramo dañado en pocos pasos, en lugar de revisar cada dispositivo."
+        "why": "Un par en cortocircuito o un solo dispositivo dañado puede tumbar toda una troncal RS-485. Desconecta la mitad de la troncal y mira si la otra mitad vuelve; repitiendo eso encuentras el tramo dañado en pocos pasos, en lugar de revisar cada dispositivo."
       }
     },
     {

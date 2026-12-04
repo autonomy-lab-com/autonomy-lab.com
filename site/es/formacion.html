@@ -12,10 +12,12 @@
 <body>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/es/"><img src="/images/alab_logo_cat.png" alt="" width="46" height="34"><span>Autonomy <b>Lab</b></span></a>
-<nav class="nav" aria-label="Main"><a href="/es/formacion" aria-current="page">Formación</a><a href="/es/contratar">Contratar</a><a href="/es/contacto">Contacto</a><a class="lang" href="/training" hreflang="en">English</a></nav>
+<nav class="nav" aria-label="Main"><a href="/es/formacion" aria-current="page">Formación</a><a href="/es/contratar">Contratar</a><a href="/es/acerca">Acerca</a><a href="/es/contacto">Contacto</a><a class="lang" href="/training" hreflang="en">English</a></nav>
 </div></header>
 <main>
 <section class="page-hero"><div class="wrap"><h1>Formación para técnicos de controles</h1><p>Formación práctica y bilingüe en los fundamentos de todo sistema de automatización de edificios y de control industrial.</p></div></section>
+<!-- TODO: reemplazar este aviso con la fecha y el lugar reales cuando se programe la primera sesión. -->
+<section class="notice"><div class="wrap"><strong>Gratis mientras empezamos:</strong> las primeras sesiones en el área de Tampa no cuestan nada y los cupos son limitados. Las fechas llegan en las próximas semanas. <a href="#intro">Reserva tu lugar</a> y te avisamos primero, o <a href="/es/autoevaluacion">pon a prueba lo que sabes de controles</a> mientras tanto.</div></section>
 <section><div class="wrap two">
 <div><h2>Qué vas a aprender</h2>
 <ul class="checks">
@@ -31,18 +33,19 @@
 <h2>Cómo funciona</h2>
 <ul class="checks">
 <li><strong>Sesión introductoria gratis (60 minutos):</strong> qué es el control, en qué se diferencia de la integración y qué cubre la formación.</li>
-<li><strong>Talleres:</strong> sesiones prácticas sobre un tema a la vez. Fechas y precios próximamente.</li>
+<li><strong>Talleres:</strong> sesiones prácticas sobre un tema a la vez, en el área de Tampa Bay. Las primeras sesiones son gratis.</li>
 <li><strong>Español e inglés</strong> en cada sesión.</li>
 </ul></div>
 </div></section>
 <section class="soft" id="intro"><div class="wrap two">
-<div><h2>Únete a la sesión introductoria gratis</h2><p class="lead">Déjanos tus datos y te avisamos cuándo y dónde es la próxima sesión. Sin costo y sin compromiso.</p></div>
+<div><h2>Reserva tu lugar gratis</h2><p class="lead">Déjanos tus datos y te avisamos cuándo y dónde es la próxima sesión. Gratis mientras empezamos, cupos limitados y sin compromiso.</p></div>
 <form class="card" name="intro-session" method="POST" action="/es/gracias" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="intro-session">
 <p class="hidden"><label>Leave this empty: <input name="bot-field"></label></p>
 <div class="row2"><div class="field"><label for="name">Nombre</label><input id="name" name="name" type="text" required></div><div class="field"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" required></div></div><div class="row2"><div class="field"><label for="phone">Teléfono (opcional)</label><input id="phone" name="phone" type="tel"></div><div class="field"><label for="language">Idioma preferido</label><select id="language" name="language"><option>Español</option><option>English</option><option>Cualquiera</option></select></div></div><div class="field"><label for="role">¿A qué te dedicas hoy?</label><input id="role" name="role" type="text"><div class="hint">Por ejemplo: técnico de servicio de HVAC, instalador de BAS, electricista de mantenimiento</div></div><div class="field"><label for="goals">¿Qué quieres aprender?</label><textarea id="goals" name="goals"></textarea></div>
+<div class="field check"><label><input type="checkbox" name="job-contact" value="yes"> Avísame también de trabajos que encajen con lo que sé</label><div class="hint">Opcional. Nunca compartimos tus datos con un empleador sin preguntarte primero.</div></div>
 <button class="btn dark" type="submit">Reservar mi lugar</button>
-<p class="small">Usamos estos datos solo para contactarte sobre la formación. Consulta nuestra <a href="/privacy/website">política de privacidad</a> (en inglés).</p>
+<p class="small">Usamos estos datos para contactarte sobre la formación, y sobre trabajos solo si marcas la casilla. Consulta nuestra <a href="/privacy/website">política de privacidad</a> (en inglés).</p>
 </form></div></section>
 </main>
 <footer class="site-footer"><div class="wrap"><div><strong>Autonomy Lab</strong><br>Formación en controles y colocación de técnicos.<br>Área de Tampa Bay, Florida · <a href="mailto:hello@autonomy-lab.com">hello@autonomy-lab.com</a></div><nav><a href="/es/formacion">Formación</a><a href="/es/contratar">Contratar</a><a href="/privacy/website">Privacidad (EN)</a></nav></div></footer>

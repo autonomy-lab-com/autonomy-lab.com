@@ -14,12 +14,23 @@ Submissions appear in Netlify > Forms and are emailed to lab.autonomy@gmail.com.
 
 | Form name | Page(s) | Purpose |
 |---|---|---|
-| `intro-session` | /training, /es/formacion | Sign-ups for the free intro session |
+| `intro-session` | /training, /es/formacion | Sign-ups for the free sessions |
 | `employer` | /hire, /es/contratar | Employers describing a role |
 | `candidate` | /hire, /es/contratar | Technicians looking for work |
 | `contact` | /contact, /es/contacto | General messages |
+| `self-check` | /self-check, /es/autoevaluacion | Self-check score, sent only if the person chooses to |
 
-Candidate and employer data is personal data: keep it in Netlify/email or a proper tool, never in this repo.
+`intro-session` and `self-check` have an optional `job-contact` checkbox (value `yes`). Only people who ticked it, or who
+sent the `candidate` form, may be contacted about jobs. Never share anyone's details with an employer without asking them first.
+
+Candidate and employer data is personal data: keep it in Netlify/email or the private tracker sheet, never in this repo.
+
+## Self-check quiz
+- Pages: `/self-check` and `/es/autoevaluacion`. Engine: `site/assets/self-check.js` (the format is documented at the top of that file).
+- Questions: `site/assets/self-check-questions.json`, English and Spanish side by side. Each attempt draws `perTopic` random questions from every topic, so adding questions to the file is enough; no code change needed.
+- Scored in the browser. Answers never leave the page; the score is sent through the `self-check` form only if the person submits it.
+- It is a self-check, not an evaluation: the answers are readable in the JSON file. Evaluation tests need server-side scoring and are a separate, later piece.
+- Local preview: `python3 -m http.server --directory site 8000`, then open `http://localhost:8000/self-check.html`.
 
 ## Pages other systems depend on — do not move or rename
 - `/privacy/space-weather-tracker` and `/privacy/usb-terminal`: linked from Google Play (App content > Privacy policy) and from inside both Android apps.

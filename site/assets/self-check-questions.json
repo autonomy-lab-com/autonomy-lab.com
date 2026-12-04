@@ -1,0 +1,248 @@
+{
+  "version": "2026-12-04",
+  "perTopic": 3,
+  "topics": [
+    { "id": "loops", "en": "Control loops", "es": "Lazos de control" },
+    { "id": "signals", "en": "Signals and wiring", "es": "Señales y cableado" },
+    { "id": "protocols", "en": "Protocols", "es": "Protocolos" },
+    { "id": "sequences", "en": "Sequences of operation", "es": "Secuencias de operación" },
+    { "id": "logic", "en": "Logic and programming", "es": "Lógica y programación" },
+    { "id": "troubleshooting", "en": "Troubleshooting", "es": "Diagnóstico de fallas" }
+  ],
+  "questions": [
+    {
+      "id": "loops-1", "topic": "loops", "answer": 0,
+      "en": {
+        "q": "A thermostat turns a heater fully on below the setpoint and fully off above it. What kind of control is this?",
+        "options": ["On/off (two-position) control", "Proportional control", "PID control", "Cascade control"],
+        "why": "The output has only two states, so it is on/off control. The temperature will always swing a little around the setpoint."
+      },
+      "es": {
+        "q": "Un termostato enciende un calentador por completo por debajo del punto de ajuste y lo apaga por completo por encima. ¿Qué tipo de control es?",
+        "options": ["Control on/off (de dos posiciones)", "Control proporcional", "Control PID", "Control en cascada"],
+        "why": "La salida solo tiene dos estados, así que es control on/off. La temperatura siempre oscilará un poco alrededor del punto de ajuste."
+      }
+    },
+    {
+      "id": "loops-2", "topic": "loops", "answer": 0,
+      "en": {
+        "q": "A proportional-only loop settles a little below the setpoint and never reaches it. Which part of a PID controller removes that steady error?",
+        "options": ["Integral action", "Derivative action", "A wider deadband", "A slower sensor"],
+        "why": "Integral action keeps adding to the output for as long as an error remains, which removes the offset that proportional control leaves."
+      },
+      "es": {
+        "q": "Un lazo solo proporcional se estabiliza un poco por debajo del punto de ajuste y nunca llega a él. ¿Qué parte de un controlador PID elimina ese error permanente?",
+        "options": ["La acción integral", "La acción derivativa", "Una banda muerta más ancha", "Un sensor más lento"],
+        "why": "La acción integral sigue sumando a la salida mientras exista error, y así elimina el offset que deja el control proporcional."
+      }
+    },
+    {
+      "id": "loops-3", "topic": "loops", "answer": 0,
+      "en": {
+        "q": "A valve keeps swinging open and closed around the setpoint and never settles (it hunts). What is the usual first tuning change?",
+        "options": ["Reduce the proportional gain", "Increase the proportional gain", "Raise the setpoint", "Add a second sensor"],
+        "why": "Hunting usually means the loop reacts too strongly. Lowering the gain (a wider proportional band) calms it down."
+      },
+      "es": {
+        "q": "Una válvula abre y cierra una y otra vez alrededor del punto de ajuste y nunca se estabiliza (oscila). ¿Cuál suele ser el primer cambio de sintonía?",
+        "options": ["Reducir la ganancia proporcional", "Aumentar la ganancia proporcional", "Subir el punto de ajuste", "Agregar un segundo sensor"],
+        "why": "La oscilación suele indicar que el lazo reacciona con demasiada fuerza. Bajar la ganancia (una banda proporcional más ancha) lo calma."
+      }
+    },
+    {
+      "id": "signals-1", "topic": "signals", "answer": 1,
+      "en": {
+        "q": "A 4–20 mA temperature transmitter is ranged 0 to 100 °F. The loop reads 12 mA. What is the temperature?",
+        "options": ["12 °F", "50 °F", "60 °F", "75 °F"],
+        "why": "The span is 16 mA (4 to 20). 12 mA is 8 mA above the bottom, which is half the span, so the reading is 50 °F."
+      },
+      "es": {
+        "q": "Un transmisor de temperatura de 4–20 mA tiene un rango de 0 a 100 °F. El lazo marca 12 mA. ¿Cuál es la temperatura?",
+        "options": ["12 °F", "50 °F", "60 °F", "75 °F"],
+        "why": "El span es de 16 mA (de 4 a 20). 12 mA está 8 mA por encima del mínimo, la mitad del span, así que la lectura es 50 °F."
+      }
+    },
+    {
+      "id": "signals-2", "topic": "signals", "answer": 2,
+      "en": {
+        "q": "A 4–20 mA input reads 0 mA. What does that most likely mean?",
+        "options": ["The measurement is at the bottom of its range", "The measurement is at mid-range", "The loop is open or has lost power", "The transmitter is over range"],
+        "why": "The bottom of the range is 4 mA, not 0. A reading of 0 mA means no current is flowing: a broken wire, a loose terminal or no loop power."
+      },
+      "es": {
+        "q": "Una entrada de 4–20 mA marca 0 mA. ¿Qué significa lo más probable?",
+        "options": ["La medición está en el mínimo de su rango", "La medición está a mitad de rango", "El lazo está abierto o sin alimentación", "El transmisor está fuera de rango por arriba"],
+        "why": "El mínimo del rango es 4 mA, no 0. Una lectura de 0 mA significa que no circula corriente: un cable roto, un terminal flojo o falta de alimentación del lazo."
+      }
+    },
+    {
+      "id": "signals-3", "topic": "signals", "answer": 0,
+      "en": {
+        "q": "Which of these points is a digital (binary) input?",
+        "options": ["A fan airflow proving switch", "A duct temperature sensor", "A 4–20 mA pressure transmitter", "A 0–10 V humidity sensor"],
+        "why": "A switch is either open or closed, so it is a digital input. The other three give a value that varies continuously, so they are analog inputs."
+      },
+      "es": {
+        "q": "¿Cuál de estos puntos es una entrada digital (binaria)?",
+        "options": ["Un interruptor de prueba de flujo de aire del ventilador", "Un sensor de temperatura de ducto", "Un transmisor de presión de 4–20 mA", "Un sensor de humedad de 0–10 V"],
+        "why": "Un interruptor está abierto o cerrado, así que es una entrada digital. Los otros tres entregan un valor que varía de forma continua, por lo que son entradas analógicas."
+      }
+    },
+    {
+      "id": "protocols-1", "topic": "protocols", "answer": 0,
+      "en": {
+        "q": "What kind of wiring does a BACnet MS/TP network use?",
+        "options": ["RS-485 twisted pair", "Ethernet cable to a switch", "Wi-Fi", "A 4–20 mA current loop"],
+        "why": "MS/TP is the BACnet variant that runs on an RS-485 trunk, wired device to device in a daisy chain."
+      },
+      "es": {
+        "q": "¿Qué tipo de cableado usa una red BACnet MS/TP?",
+        "options": ["Par trenzado RS-485", "Cable Ethernet hacia un switch", "Wi-Fi", "Un lazo de corriente de 4–20 mA"],
+        "why": "MS/TP es la variante de BACnet que funciona sobre una troncal RS-485, cableada de dispositivo a dispositivo en cadena."
+      }
+    },
+    {
+      "id": "protocols-2", "topic": "protocols", "answer": 1,
+      "en": {
+        "q": "On one RS-485 trunk, which setting must be different on every device?",
+        "options": ["The baud rate", "The device address", "The parity", "The firmware version"],
+        "why": "Every device needs its own address. Baud rate and parity are the opposite: they must be the same on every device on the trunk."
+      },
+      "es": {
+        "q": "En una misma troncal RS-485, ¿qué ajuste debe ser distinto en cada dispositivo?",
+        "options": ["La velocidad en baudios", "La dirección del dispositivo", "La paridad", "La versión de firmware"],
+        "why": "Cada dispositivo necesita su propia dirección. La velocidad y la paridad son lo contrario: deben ser iguales en todos los dispositivos de la troncal."
+      }
+    },
+    {
+      "id": "protocols-3", "topic": "protocols", "answer": 0,
+      "en": {
+        "q": "On a Modbus RTU network, which device starts every exchange?",
+        "options": ["The master (client)", "Any device that has new data", "The device with the lowest address", "The last device that powered up"],
+        "why": "Modbus RTU is request and response. Only the master asks; the other devices answer when they are addressed."
+      },
+      "es": {
+        "q": "En una red Modbus RTU, ¿qué dispositivo inicia cada intercambio?",
+        "options": ["El maestro (cliente)", "Cualquier dispositivo que tenga datos nuevos", "El dispositivo con la dirección más baja", "El último dispositivo que se encendió"],
+        "why": "Modbus RTU funciona por petición y respuesta. Solo el maestro pregunta; los demás dispositivos responden cuando se les llama por su dirección."
+      }
+    },
+    {
+      "id": "sequences-1", "topic": "sequences", "answer": 2,
+      "en": {
+        "q": "What is a sequence of operation?",
+        "options": ["A wiring diagram of the control panel", "The list of parts in the submittal", "A written description of how the equipment must behave in each mode", "The list of network addresses"],
+        "why": "The sequence says in words what the system must do in each mode and condition. The program is written from it and tested against it."
+      },
+      "es": {
+        "q": "¿Qué es una secuencia de operación?",
+        "options": ["Un diagrama de cableado del tablero de control", "La lista de partes del submittal", "Una descripción escrita de cómo debe comportarse el equipo en cada modo", "La lista de direcciones de red"],
+        "why": "La secuencia dice con palabras qué debe hacer el sistema en cada modo y condición. El programa se escribe a partir de ella y se prueba contra ella."
+      }
+    },
+    {
+      "id": "sequences-2", "topic": "sequences", "answer": 0,
+      "en": {
+        "q": "A sequence says: \"The cooling valve shall be enabled only when fan status is proven.\" The fan is commanded on but its status is not proven. What should the cooling valve do?",
+        "options": ["Stay closed", "Open fully", "Modulate to hold the setpoint", "Open to 50%"],
+        "why": "Fan status is an interlock. Until it is proven, the valve stays closed, whatever the temperature is."
+      },
+      "es": {
+        "q": "Una secuencia dice: \"La válvula de enfriamiento se habilitará solo cuando el estado del ventilador esté confirmado.\" El ventilador tiene orden de marcha, pero su estado no está confirmado. ¿Qué debe hacer la válvula de enfriamiento?",
+        "options": ["Permanecer cerrada", "Abrir por completo", "Modular para mantener el punto de ajuste", "Abrir al 50%"],
+        "why": "El estado del ventilador es un enclavamiento. Hasta que se confirme, la válvula permanece cerrada sin importar la temperatura."
+      }
+    },
+    {
+      "id": "sequences-3", "topic": "sequences", "answer": 1,
+      "en": {
+        "q": "What is the best way to confirm that a program follows its sequence of operation?",
+        "options": ["Check that the program downloads without errors", "Create each condition and compare what the equipment does with the written sequence", "Confirm that every point is online", "Ask the operator whether the space is comfortable"],
+        "why": "A program can download cleanly and still do the wrong thing. Only a functional test of each mode and condition, including failures, proves the sequence."
+      },
+      "es": {
+        "q": "¿Cuál es la mejor forma de confirmar que un programa cumple su secuencia de operación?",
+        "options": ["Comprobar que el programa se descarga sin errores", "Provocar cada condición y comparar lo que hace el equipo con la secuencia escrita", "Confirmar que todos los puntos están en línea", "Preguntar al operador si el espacio está confortable"],
+        "why": "Un programa puede descargarse sin errores y aun así hacer lo incorrecto. Solo una prueba funcional de cada modo y condición, incluidas las fallas, demuestra la secuencia."
+      }
+    },
+    {
+      "id": "logic-1", "topic": "logic", "answer": 0,
+      "en": {
+        "q": "In ladder logic, two normally open contacts in series feed a coil. Which logic function is that?",
+        "options": ["AND", "OR", "NOT", "XOR"],
+        "why": "Both contacts must close for power to reach the coil, which is AND. Contacts in parallel would be OR."
+      },
+      "es": {
+        "q": "En lógica de escalera, dos contactos normalmente abiertos en serie alimentan una bobina. ¿Qué función lógica es?",
+        "options": ["AND", "OR", "NOT", "XOR"],
+        "why": "Ambos contactos deben cerrar para que llegue energía a la bobina, y eso es AND. Contactos en paralelo serían OR."
+      }
+    },
+    {
+      "id": "logic-2", "topic": "logic", "answer": 1,
+      "en": {
+        "q": "In a start/stop motor circuit, what does the seal-in contact wired in parallel with the start button do?",
+        "options": ["It stops the motor on overload", "It keeps the motor running after the start button is released", "It reverses the motor", "It delays the start"],
+        "why": "The seal-in (holding) contact closes when the starter pulls in and keeps the coil energized until the stop button opens the circuit."
+      },
+      "es": {
+        "q": "En un circuito de arranque y paro de motor, ¿qué hace el contacto de retención cableado en paralelo con el botón de arranque?",
+        "options": ["Detiene el motor por sobrecarga", "Mantiene el motor en marcha después de soltar el botón de arranque", "Invierte el giro del motor", "Retrasa el arranque"],
+        "why": "El contacto de retención cierra cuando el arrancador entra y mantiene la bobina energizada hasta que el botón de paro abre el circuito."
+      }
+    },
+    {
+      "id": "logic-3", "topic": "logic", "answer": 3,
+      "en": {
+        "q": "An on-delay timer has a 10-second preset. Its input turns on for 6 seconds and then turns off. What does the timer output do?",
+        "options": ["It turns on right away for 10 seconds", "It turns on after 6 seconds", "It turns on 10 seconds after the input turns off", "It never turns on"],
+        "why": "An on-delay timer turns its output on only after the input has stayed on for the full preset. Here the input dropped at 6 seconds, so the timer reset."
+      },
+      "es": {
+        "q": "Un temporizador con retardo a la conexión tiene un tiempo de 10 segundos. Su entrada se activa durante 6 segundos y luego se desactiva. ¿Qué hace la salida del temporizador?",
+        "options": ["Se activa de inmediato durante 10 segundos", "Se activa después de 6 segundos", "Se activa 10 segundos después de que la entrada se desactiva", "Nunca se activa"],
+        "why": "Un temporizador con retardo a la conexión activa su salida solo cuando la entrada ha permanecido activa todo el tiempo ajustado. Aquí la entrada cayó a los 6 segundos y el temporizador se reinició."
+      }
+    },
+    {
+      "id": "troubleshooting-1", "topic": "troubleshooting", "answer": 0,
+      "en": {
+        "q": "A controller shows 150 °F for a room that is clearly comfortable. What should you do first?",
+        "options": ["Measure the real temperature and the sensor signal at the input", "Replace the controller", "Change the setpoint", "Retune the loop"],
+        "why": "Confirm what is real before changing anything. A meter at the sensor and at the input tells you whether the fault is the sensor, the wiring or the input."
+      },
+      "es": {
+        "q": "Un controlador muestra 150 °F en un cuarto que claramente está confortable. ¿Qué debes hacer primero?",
+        "options": ["Medir la temperatura real y la señal del sensor en la entrada", "Reemplazar el controlador", "Cambiar el punto de ajuste", "Volver a sintonizar el lazo"],
+        "why": "Confirma qué es real antes de cambiar nada. Un medidor en el sensor y en la entrada te dice si la falla está en el sensor, el cableado o la entrada."
+      }
+    },
+    {
+      "id": "troubleshooting-2", "topic": "troubleshooting", "answer": 2,
+      "en": {
+        "q": "On an RS-485 trunk with 20 devices, no device answers at all. What is the fastest way to find the fault?",
+        "options": ["Replace the devices one at a time from the start", "Reload the program in every controller", "Split the trunk at the middle and test each half", "Raise the baud rate"],
+        "why": "One shorted pair or one faulty device can take down a whole RS-485 trunk. Disconnect half the trunk and see whether the other half comes back; repeating that finds the bad section in a few steps instead of checking every device."
+      },
+      "es": {
+        "q": "En una troncal RS-485 con 20 dispositivos, ningún dispositivo responde. ¿Cuál es la forma más rápida de encontrar la falla?",
+        "options": ["Reemplazar los dispositivos uno por uno desde el inicio", "Recargar el programa en todos los controladores", "Dividir la troncal por la mitad y probar cada mitad", "Aumentar la velocidad en baudios"],
+        "why": "Un par en cortocircuito o un solo dispositivo dañado puede tumbar toda una troncal RS-485. Desconecta la mitad de la troncal y mira si la otra mitad vuelve; repitiendo eso encuentras el tramo dañado en pocos pasos, en lugar de revisar cada dispositivo."
+      }
+    },
+    {
+      "id": "troubleshooting-3", "topic": "troubleshooting", "answer": 1,
+      "en": {
+        "q": "A controller commands a valve 100% open, but there is no flow. How do you tell whether the problem is the controller output or the actuator?",
+        "options": ["Replace the actuator", "Measure the control signal at the actuator terminals", "Replace the valve body", "Command the valve to 100% again"],
+        "why": "If the signal is present at the actuator, the controller and wiring are good and the fault is in the actuator or valve. If it is missing, work back toward the controller."
+      },
+      "es": {
+        "q": "Un controlador ordena abrir una válvula al 100%, pero no hay flujo. ¿Cómo sabes si el problema está en la salida del controlador o en el actuador?",
+        "options": ["Reemplazar el actuador", "Medir la señal de control en los terminales del actuador", "Reemplazar el cuerpo de la válvula", "Ordenar otra vez el 100% a la válvula"],
+        "why": "Si la señal llega al actuador, el controlador y el cableado están bien y la falla está en el actuador o la válvula. Si no llega, hay que revisar hacia el controlador."
+      }
+    }
+  ]
+}

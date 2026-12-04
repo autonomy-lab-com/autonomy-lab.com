@@ -74,6 +74,9 @@ form.card { padding: 28px; }
 }
 .field textarea { min-height: 110px; resize: vertical; }
 .field .hint { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.field.check label { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
+.field.check input { width: 18px; height: 18px; padding: 0; margin: 2px 0 0; flex: none; accent-color: var(--green); }
+.field.check .hint { margin-left: 28px; }
 .row2 { display: grid; gap: 0 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .hidden { display: none; }
 .small { font-size: 14px; color: var(--muted); }
@@ -83,3 +86,32 @@ form.card { padding: 28px; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
 .site-footer a { color: #fff; }
 .site-footer nav a { margin-right: 14px; }
+
+/* Notice strip: one-line announcements (for example the next workshop) placed under a page hero. */
+section.notice { padding: 14px 0; background: #fff6e2; border-bottom: 1px solid #f1dfb4; font-size: 16px; }
+
+/* Founder block on the About pages: round photo beside the name and role. */
+.founder { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; }
+.founder img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--line); flex: none; }
+
+/* Self-check quiz (site/self-check.html, site/es/autoevaluacion.html, assets/self-check.js) */
+.quiz { max-width: 720px; }
+.quiz-progress { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 0 0 8px; }
+.quiz-progress span { display: block; height: 100%; width: 0; background: var(--green); transition: width .2s; }
+.quiz-count { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
+.quiz-q { font-size: 21px; font-weight: 700; color: var(--green-dark); margin: 0 0 16px; line-height: 1.35; }
+/* Each answer is a full-width button so it is easy to tap on a phone. */
+.quiz-options { display: grid; gap: 10px; margin: 0 0 8px; }
+.quiz-options button { font: inherit; text-align: left; padding: 14px 16px; min-height: 48px; background: #fff; color: var(--ink); border: 1px solid #c9d3cd; border-radius: 8px; cursor: pointer; }
+.quiz-options button:hover, .quiz-options button:focus-visible { border-color: var(--green); background: #f0f6f2; }
+.quiz-score { font-size: clamp(34px, 7vw, 48px); font-weight: 800; color: var(--green-dark); line-height: 1.1; margin: 0 0 4px; }
+.quiz-level { font-weight: 700; margin: 0 0 20px; }
+/* Per-topic result rows: label, bar, count. */
+.quiz-topics { list-style: none; padding: 0; margin: 0 0 28px; }
+.quiz-topics li { display: grid; grid-template-columns: minmax(120px, 1.2fr) 2fr auto; gap: 12px; align-items: center; margin: 0 0 10px; font-size: 15px; }
+.quiz-topics .bar { height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.quiz-topics .bar span { display: block; height: 100%; background: var(--green); }
+.quiz-review { margin: 0 0 28px; }
+.quiz-review details { border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 0 0 10px; }
+.quiz-review summary { cursor: pointer; font-weight: 600; }
+.quiz-review .right { color: var(--green); font-weight: 600; }

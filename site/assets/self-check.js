@@ -56,7 +56,8 @@
       allRight: "You answered every question correctly.",
       yourAnswer: "Your answer: ",
       rightAnswer: "Correct answer: ",
-      again: "Try again with new questions"
+      again: "Try again with new questions",
+      retry: "Try again"
     },
     es: {
       loading: "Cargando preguntas…",
@@ -71,7 +72,8 @@
       allRight: "Respondiste bien todas las preguntas.",
       yourAnswer: "Tu respuesta: ",
       rightAnswer: "Respuesta correcta: ",
-      again: "Intentar otra vez con preguntas nuevas"
+      again: "Intentar otra vez con preguntas nuevas",
+      retry: "Intentar otra vez"
     }
   }[lang];
 
@@ -248,7 +250,9 @@
       root.appendChild(review);
     }
 
-    var again = el("button", "btn dark", TEXT.again);
+    /* Promise new questions only when the bank has more than one attempt uses. */
+    var hasMore = bank.questions.length > (bank.perTopic || 3) * bank.topics.length;
+    var again = el("button", "btn dark", hasMore ? TEXT.again : TEXT.retry);
     again.type = "button";
     again.addEventListener("click", start);
     root.appendChild(again);

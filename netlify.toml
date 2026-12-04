@@ -11,6 +11,17 @@
   to = "/thanks"
   status = 301
 
+# Employer-facing pages retired Dec 2026; the technician side became career help
+[[redirects]]
+  from = "/hire"
+  to = "/career-help"
+  status = 301
+
+[[redirects]]
+  from = "/es/contratar"
+  to = "/es/carrera"
+  status = 301
+
 # Old URLs from the 2024 site
 [[redirects]]
   from = "/services"

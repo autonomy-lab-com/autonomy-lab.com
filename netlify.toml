@@ -5,6 +5,12 @@
   publish = "site"
   command = ""
 
+# One bilingual thank-you page for every form (see site/thanks.html)
+[[redirects]]
+  from = "/es/gracias"
+  to = "/thanks"
+  status = 301
+
 # Old URLs from the 2024 site
 [[redirects]]
   from = "/services"

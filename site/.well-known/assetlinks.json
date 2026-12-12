@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.autonomy_lab.cellstrategy",
+      "sha256_cert_fingerprints": [
+        "C5:0F:59:72:A8:8E:0E:FE:ED:83:B9:07:DD:CD:AD:A9:49:17:CC:F4:5B:B0:2E:3C:54:7B:DB:3A:DF:D0:6F:CE"
+      ]
+    }
+  }
+]

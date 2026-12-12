@@ -35,6 +35,8 @@ Candidate data is personal data: keep it in Netlify/email or the private tracker
 ## Pages other systems depend on — do not move or rename
 - `/privacy/space-weather-tracker` and `/privacy/usb-terminal`: linked from Google Play (App content > Privacy policy) and from inside both Android apps.
 - `/privacy/website`: linked from every form.
+- `/.well-known/assetlinks.json` and `/c/*`: the strategy game's challenge links. The file lists the signing keys Android accepts. It holds only the
+  DEBUG key for now: add the release key's SHA-256 (Play Console > App integrity) before the game ships, and take the debug one out.
 
 ## Accounts
 Domain at Squarespace (auto-renew, locked), DNS at Squarespace, hosting on Netlify (team `labautonomy`), code in the GitHub organization `autonomy-lab-com`.

@@ -33,9 +33,21 @@
   to = "/"
   status = 301
 
+# Game challenge links: every /c/CODE shows the same page (the address stays as it is)
+[[redirects]]
+  from = "/c/*"
+  to = "/c/index.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
+
+# Android checks this file before it opens challenge links in the game
+[[headers]]
+  for = "/.well-known/assetlinks.json"
+  [headers.values]
+    Content-Type = "application/json"

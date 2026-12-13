@@ -17,6 +17,7 @@ Submissions appear in Netlify > Forms and are emailed to lab.autonomy@gmail.com.
 | `intro-session` | /training, /es/formacion | Sign-ups for the free sessions |
 | `candidate` | /career-help, /es/carrera | Technicians asking for career help (resume review) |
 | `contact` | /contact, /es/contacto | General messages |
+| `bloom-and-bite-delete` | /bloom-and-bite/delete-account | Players asking to delete their game account (the game has its own button; answer within 7 days) |
 | `self-check` | /self-check, /es/autoevaluacion | Self-check score, sent only if the person chooses to |
 
 `intro-session` and `self-check` have an optional `career-help` checkbox (value `yes`; named `job-contact` before Dec 4 2026).
@@ -34,8 +35,9 @@ Candidate data is personal data: keep it in Netlify/email or the private tracker
 
 ## Pages other systems depend on — do not move or rename
 - `/privacy/space-weather-tracker` and `/privacy/usb-terminal`: linked from Google Play (App content > Privacy policy) and from inside both Android apps.
+- `/privacy/bloom-and-bite`, `/terms/bloom-and-bite` and `/bloom-and-bite/delete-account`: linked from Google Play and from the game Bloom & Bite. Each page is in English and Spanish (`#es`).
 - `/privacy/website`: linked from every form.
-- `/.well-known/assetlinks.json` and `/c/*`: the strategy game's challenge links. The file lists the signing keys Android accepts. It holds only the
+- `/.well-known/assetlinks.json` and `/c/*`: Bloom & Bite's challenge links. The file lists the signing keys Android accepts. It holds only the
   DEBUG key for now: add the release key's SHA-256 (Play Console > App integrity) before the game ships, and take the debug one out.
 
 ## Accounts

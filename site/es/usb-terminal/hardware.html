@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware que funciona con USB Terminal++ — Autonomy Lab</title>
+<meta name="description" content="Qué adaptador, cable o módulo usar con la app de Android USB Terminal++: RS-232 o TTL, conexiones, chips compatibles, Bluetooth y Wi-Fi.">
+<link rel="icon" href="/images/alab_logo.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://autonomy-lab.com/es/usb-terminal/hardware">
+<link rel="alternate" hreflang="en" href="https://autonomy-lab.com/usb-terminal/hardware">
+<link rel="alternate" hreflang="es" href="https://autonomy-lab.com/es/usb-terminal/hardware">
+<!-- Spec 1.1, CR-4: se llega desde la app por go.autonomy-lab.com/usb-hardware?hl=es. Solo lo que es cierto:
+     "Probado en nuestro banco" significa que lo probamos; lo demás dice "Debería funcionar". Sin enlaces de afiliado. -->
+<style>
+  .hw { border-collapse: collapse; width: 100%; margin: 8px 0 24px; }
+  .hw th, .hw td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  .ok { font-weight: 700; color: var(--green); white-space: nowrap; }
+  .should { font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .warn { border-left: 4px solid #c62828; padding: 8px 14px; background: #fdecea; }
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/es/"><img src="/images/alab_logo_cat.png" alt="" width="46" height="34"><span>Autonomy <b>Lab</b></span></a>
+<nav class="nav" aria-label="Main"><a href="/es/formacion">Formación</a><a href="/es/contratar">Contratar</a><a href="/es/acerca">Acerca</a><a href="/es/contacto">Contacto</a><a class="lang" href="/usb-terminal/hardware" hreflang="en">English</a></nav>
+</div></header>
+<main>
+<section class="page-hero"><div class="wrap"><h1>Hardware que funciona con USB Terminal++</h1><p>Adaptadores, cables y conexiones para la app de Android <a href="https://play.google.com/store/apps/details?id=com.jorgegiance.usbtesting">USB Terminal++</a>: serie por USB, Bluetooth y Wi-Fi.</p></div></section>
+
+<section><div class="wrap">
+<h2>¿RS-232 o TTL?</h2>
+<p>Compruébalo primero: el equivocado puede dañar el equipo o el adaptador.</p>
+<ul class="checks">
+<li><strong>RS-232</strong>: el puerto DB-9 de 9 pines de equipos antiguos, PLC, variadores, básculas, medidores e instrumentos de laboratorio. Trabaja entre ±3 y ±15 V. Usa un adaptador USB a RS-232.</li>
+<li><strong>Serie TTL</strong>: los pines TX y RX de placas de microcontrolador y módulos (Arduino, ESP32, módulos GPS y de sensores). Trabaja a 3,3 V o 5 V. Usa un adaptador USB a TTL ajustado al voltaje de la placa.</li>
+<li>Nunca conectes un adaptador TTL a un puerto RS-232, ni al revés.</li>
+</ul>
+<h3>Conexión básica</h3>
+<p>TX del adaptador a RX del equipo, RX del adaptador a TX del equipo, y tierra con tierra. En RS-232 entre dos puertos DB-9 "de computadora", un adaptador null-modem cruza TX y RX por ti. Configura la misma velocidad en baudios, bits de datos, paridad y bits de parada en ambos lados.</p>
+
+<h2>Adaptadores según el trabajo</h2>
+<table class="hw">
+<tr><th>Qué necesitas</th><th>Para</th><th>Estado</th></tr>
+<tr><td>Adaptador USB OTG (USB-C o micro-USB, según tu teléfono)</td><td>Conectar cualquier adaptador o placa USB al teléfono</td><td><span class="ok">Probado en nuestro banco</span></td></tr>
+<tr><td>Placa tipo Arduino con chip CH340 (clon de Nano)</td><td>Proyectos con microcontroladores, el sketch de prueba de la app</td><td><span class="ok">Probado en nuestro banco</span> (3 de diciembre de 2026)</td></tr>
+<tr><td>Adaptador USB a RS-232 con conector DB-9 y niveles RS-232 reales</td><td>Equipos antiguos con puerto serie de 9 pines</td><td><span class="should">Debería funcionar</span> (chip compatible)</td></tr>
+<tr><td>Adaptador USB a serie TTL, 3,3 V y 5 V</td><td>Placas y módulos con pines TX y RX</td><td><span class="should">Debería funcionar</span> (chip compatible)</td></tr>
+<tr><td>Adaptador null-modem y cambiador de género DB-9</td><td>RS-232 entre dos puertos del mismo tipo</td><td><span class="should">Debería funcionar</span></td></tr>
+<tr><td>Raspberry Pi como host Android Open Accessory (el script de Python de la app)</td><td>Los GPIO, la UART o los dispositivos USB de una Pi a través del teléfono</td><td><span class="ok">Probado en nuestro banco</span> (Raspberry Pi 4)</td></tr>
+<tr><td>Módulos serie Bluetooth Classic: HC-05, HC-06, ESP32 (no S3 ni C3)</td><td>Serie inalámbrica; empareja primero el módulo en los ajustes de Bluetooth de Android (PIN 1234 o 0000)</td><td><span class="should">Debería funcionar</span> (perfil de puerto serie; en nuestro banco el dispositivo Bluetooth fue una Raspberry Pi 4)</td></tr>
+<tr><td>Puentes serie Wi-Fi: puentes ESP8266 o ESP32, ser2net en un equipo Linux o una Raspberry Pi</td><td>Serie por tu Wi-Fi, con TCP o UDP</td><td><span class="should">Debería funcionar</span> (TCP y UDP probados con nuestro propio servidor en una Raspberry Pi)</td></tr>
+</table>
+<p class="small">Los módulos Bluetooth Low Energy (HM-10, ESP32-S3, ESP32-C3) llegan en una versión posterior de la app.</p>
+
+<h2>Chips USB compatibles</h2>
+<p>FTDI (FT232 y familia), Prolific PL2303, Silicon Labs CP210x, WCH CH340 y CH341, y placas CDC (Arduino Leonardo, Micro, Zero, MKR, Raspberry Pi Pico, ESP32-S2 y S3 con su puerto USB propio, Teensy). La app las abre con el modo host USB de Android; no hay que instalar drivers.</p>
+<p class="small">Los adaptadores CH34x, FTDI y Prolific rechazan las velocidades que no pueden generar; los CP210x y las placas CDC aceptan cualquiera, así que una velocidad equivocada se ve como texto ilegible.</p>
+
+<h2>Dónde comprar</h2>
+<p>En cualquier tienda de electrónica o marketplace. Búsquedas simples, sin enlaces de afiliado:
+<a href="https://www.amazon.com/s?k=FTDI+USB+to+RS232+DB9+adapter">USB a RS-232 (FTDI)</a> ·
+<a href="https://www.amazon.com/s?k=USB+to+TTL+serial+adapter+3.3V+5V">USB a TTL</a> ·
+<a href="https://www.amazon.com/s?k=USB+C+OTG+adapter">adaptador OTG USB-C</a> ·
+<a href="https://www.amazon.com/s?k=HC-05+bluetooth+serial+module">módulo HC-05</a>.</p>
+
+<p class="warn"><strong>No apto para uso médico:</strong> no lo uses en equipos conectados a una persona.</p>
+<p class="small">Preguntas o un dispositivo que no funciona: <a href="mailto:hello@autonomy-lab.com">hello@autonomy-lab.com</a>.</p>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div><strong>Autonomy Lab</strong><br>Formación en controles y colocación de técnicos.<br>Área de Tampa Bay, Florida · <a href="mailto:hello@autonomy-lab.com">hello@autonomy-lab.com</a></div><nav><a href="/es/formacion">Formación</a><a href="/es/contratar">Contratar</a><a href="/privacy/website">Privacidad (EN)</a><a href="/privacy/usb-terminal">Privacidad de USB Terminal++ (EN)</a></nav></div></footer>
+</body>
+</html>

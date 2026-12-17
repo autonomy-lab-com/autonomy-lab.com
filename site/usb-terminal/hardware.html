@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware that works with USB Terminal++ — Autonomy Lab</title>
+<meta name="description" content="Which adapter, cable or module to use with the USB Terminal++ Android app: RS-232 or TTL, wiring, supported chips, Bluetooth and Wi-Fi.">
+<link rel="icon" href="/images/alab_logo.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://autonomy-lab.com/usb-terminal/hardware">
+<link rel="alternate" hreflang="en" href="https://autonomy-lab.com/usb-terminal/hardware">
+<link rel="alternate" hreflang="es" href="https://autonomy-lab.com/es/usb-terminal/hardware">
+<!-- Spec 1.1, CR-4: reached from the app through go.autonomy-lab.com/usb-hardware?hl=en. Only what is true:
+     "Tested on our bench" means we ran it; everything else says "Should work". No affiliate links. -->
+<style>
+  .hw { border-collapse: collapse; width: 100%; margin: 8px 0 24px; }
+  .hw th, .hw td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  .ok { font-weight: 700; color: var(--green); white-space: nowrap; }
+  .should { font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .warn { border-left: 4px solid #c62828; padding: 8px 14px; background: #fdecea; }
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/images/alab_logo_cat.png" alt="" width="46" height="34"><span>Autonomy <b>Lab</b></span></a>
+<nav class="nav" aria-label="Main"><a href="/training">Training</a><a href="/hire">Hire</a><a href="/about">About</a><a href="/contact">Contact</a><a class="lang" href="/es/usb-terminal/hardware" hreflang="es">Español</a></nav>
+</div></header>
+<main>
+<section class="page-hero"><div class="wrap"><h1>Hardware that works with USB Terminal++</h1><p>Adapters, cables and wiring for the <a href="https://play.google.com/store/apps/details?id=com.jorgegiance.usbtesting">USB Terminal++</a> Android app: USB serial, Bluetooth and Wi-Fi.</p></div></section>
+
+<section><div class="wrap">
+<h2>RS-232 or TTL?</h2>
+<p>Check this first: the wrong one can damage the device or the adapter.</p>
+<ul class="checks">
+<li><strong>RS-232</strong>: the 9-pin DB-9 port on older equipment, PLCs, drives, scales, meters and lab instruments. It swings to ±3 to ±15 V. Use a USB-to-RS-232 adapter.</li>
+<li><strong>TTL serial</strong>: the TX and RX pins on microcontroller boards and modules (Arduino, ESP32, GPS and sensor modules). It runs at 3.3 V or 5 V. Use a USB-to-TTL adapter set to the board's voltage.</li>
+<li>Never connect a TTL adapter to an RS-232 port, or the other way round.</li>
+</ul>
+<h3>Basic wiring</h3>
+<p>Adapter TX to device RX, adapter RX to device TX, and ground to ground. On RS-232 between two DB-9 "computer" ports, a null-modem adapter crosses TX and RX for you. Set the same baud rate, data bits, parity and stop bits on both sides.</p>
+
+<h2>Adapters by job</h2>
+<table class="hw">
+<tr><th>What you need</th><th>For</th><th>Status</th></tr>
+<tr><td>USB OTG adapter (USB-C or micro-USB, to match your phone)</td><td>Plugging any USB adapter or board into the phone</td><td><span class="ok">Tested on our bench</span></td></tr>
+<tr><td>Arduino-style board with a CH340 chip (Nano clone)</td><td>Microcontroller projects, the app's test sketch</td><td><span class="ok">Tested on our bench</span> (Dec 3, 2026)</td></tr>
+<tr><td>USB-to-RS-232 adapter with a DB-9 plug and real RS-232 levels</td><td>Older equipment with a 9-pin serial port</td><td><span class="should">Should work</span> (supported chip)</td></tr>
+<tr><td>USB-to-TTL serial adapter, 3.3 V and 5 V</td><td>Boards and modules with TX and RX pins</td><td><span class="should">Should work</span> (supported chip)</td></tr>
+<tr><td>Null-modem adapter and DB-9 gender changer</td><td>RS-232 between two ports of the same kind</td><td><span class="should">Should work</span></td></tr>
+<tr><td>Raspberry Pi as an Android Open Accessory host (the app's Python host script)</td><td>A Pi's GPIO, UART or USB devices through the phone</td><td><span class="ok">Tested on our bench</span> (Raspberry Pi 4)</td></tr>
+<tr><td>Bluetooth Classic serial modules: HC-05, HC-06, ESP32 (not S3 or C3)</td><td>Wireless serial; pair the module in Android's Bluetooth settings first (PIN 1234 or 0000)</td><td><span class="should">Should work</span> (Serial Port Profile; our bench used a Raspberry Pi 4 as the Bluetooth device)</td></tr>
+<tr><td>Wi-Fi serial bridges: ESP8266 or ESP32 bridges, ser2net on a Linux box or Raspberry Pi</td><td>Serial over your Wi-Fi, by TCP or UDP</td><td><span class="should">Should work</span> (TCP and UDP tested against our own server on a Raspberry Pi)</td></tr>
+</table>
+<p class="small">Bluetooth Low Energy modules (HM-10, ESP32-S3, ESP32-C3) come in a later version of the app.</p>
+
+<h2>Supported USB chips</h2>
+<p>FTDI (FT232 and family), Prolific PL2303, Silicon Labs CP210x, WCH CH340 and CH341, and CDC boards (Arduino Leonardo, Micro, Zero, MKR, Raspberry Pi Pico, ESP32-S2 and S3 with their built-in USB port, Teensy). The app opens these through Android's USB host mode; no driver to install.</p>
+<p class="small">CH34x, FTDI and Prolific adapters refuse rates they can't make; CP210x and CDC boards accept any rate, so a wrong rate shows as garbled text.</p>
+
+<h2>Where to buy</h2>
+<p>Any electronics store or marketplace. Plain searches, no affiliate links:
+<a href="https://www.amazon.com/s?k=FTDI+USB+to+RS232+DB9+adapter">USB-to-RS-232 (FTDI)</a> ·
+<a href="https://www.amazon.com/s?k=USB+to+TTL+serial+adapter+3.3V+5V">USB-to-TTL</a> ·
+<a href="https://www.amazon.com/s?k=USB+C+OTG+adapter">USB-C OTG adapter</a> ·
+<a href="https://www.amazon.com/s?k=HC-05+bluetooth+serial+module">HC-05 module</a>.</p>
+
+<p class="warn"><strong>Not for medical use:</strong> don't use it on equipment connected to a person.</p>
+<p class="small">Questions or a device that doesn't work: <a href="mailto:hello@autonomy-lab.com">hello@autonomy-lab.com</a>.</p>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div><strong>Autonomy Lab</strong><br>Controls training and technician placement.<br>Tampa Bay area, Florida · <a href="mailto:hello@autonomy-lab.com">hello@autonomy-lab.com</a></div><nav><a href="/training">Training</a><a href="/hire">Hire</a><a href="/privacy/website">Privacy</a><a href="/privacy/usb-terminal">USB Terminal++ privacy</a></nav></div></footer>
+</body>
+</html>

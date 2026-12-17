@@ -35,6 +35,8 @@ Candidate and employer data is personal data: keep it in Netlify/email or the pr
 ## Pages other systems depend on — do not move or rename
 - `/privacy/space-weather-tracker` and `/privacy/usb-terminal`: linked from Google Play (App content > Privacy policy) and from inside both Android apps.
 - `/privacy/website`: linked from every form.
+- `/usb-terminal/hardware` and `/es/usb-terminal/hardware`: opened directly by the USB Terminal++ app (2.5 and later,
+  "Which adapter do I need?" and "Hardware that works"). Their `[[MEASURED: ...]]` placeholders must be filled before a push.
 
 ## Accounts
 Domain at Squarespace (auto-renew, locked), DNS at Squarespace, hosting on Netlify (team `labautonomy`), code in the GitHub organization `autonomy-lab-com`.

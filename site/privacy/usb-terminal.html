@@ -16,28 +16,34 @@
 <body>
 <p class="muted"><a href="/privacy/">Privacy policies</a> · <a href="/">Autonomy Lab</a></p>
 <h1>USB Terminal++ – Privacy Policy</h1>
-<p class="muted">Effective December 17, 2026, for version 2.4. Applies to the Android app USB Terminal++ (formerly USB Terminal (Open Accessory); package com.jorgegiance.usbtesting), published on Google Play by Jorge Prado.</p>
+<p class="muted">Effective December 17, 2026, for version 2.5. Applies to the Android app USB Terminal++ (formerly USB Terminal (Open Accessory); package com.jorgegiance.usbtesting), published on Google Play by Jorge Prado.</p>
 
 <h2>Summary</h2>
-<p>The app has no account, no ads and no analytics. It doesn't send your personal information or your device data to us, and we don't sell or share it.</p>
+<p>The app collects no data and shares no data. It has no account, no ads and no analytics. It doesn't send your personal information or your device data to us, and we don't sell or share it.</p>
 
 <h2>Device data</h2>
-<p>Data you send and receive over USB (serial adapters, Arduino boards, Android Open Accessory hosts such as a Raspberry Pi), Bluetooth (paired serial modules) or the network (TCP and UDP connections) goes only between your phone and your own devices, at the addresses you enter. It is processed on your phone to show it in the terminal and the chart, and never sent to us.</p>
+<p>Data you send and receive over USB (serial adapters, Arduino boards, Android Open Accessory hosts such as a Raspberry Pi), Bluetooth (paired serial modules and Bluetooth LE devices) or the network (TCP and UDP connections) goes only between your phone and your own devices, at the addresses you enter. It is processed on your phone to show it in the terminal and the chart, and never sent to us.</p>
 
 <h2>Bluetooth</h2>
-<p>On Android 12 and later the app asks for the "Nearby devices" permission when you open its Bluetooth tab and tap Allow. It uses it only to list the devices you have already paired and to connect to the one you choose. It doesn't scan for devices and doesn't use your location.</p>
+<p>On Android 12 and later the app asks for the "Nearby devices" permission when you use its Bluetooth tab. It uses it only to list the devices you have already paired, to scan for Bluetooth LE devices when you tap Scan, and to connect to the one you choose. The app tells Android it never uses Bluetooth scans to find your location ("never for location").</p>
 
-<h2>Saved network connections</h2>
-<p>The addresses and ports of the network connections you save are stored only on your phone.</p>
+<h2>Bluetooth LE scanning</h2>
+<p>The app scans for Bluetooth LE devices only when you tap Scan, for 10 seconds or until you stop it. The names and signal strengths it finds are shown on your screen; they aren't saved or sent anywhere. On Android 6 to 11, Android requires the location permission to scan for Bluetooth LE devices, so the app asks for it only when you tap Scan. The app reads no location: it never asks Android where you are.</p>
+
+<h2>Links in the background</h2>
+<p>While a link is connected, connecting or reconnecting, the app keeps it open when you leave the app, with a foreground service and an ongoing notification that says so ("Connected to …") and has a Disconnect button. On Android 13 and later the app asks once for permission to show notifications; if you refuse, the link still works. The service and its notification only keep the link open on your phone: no data leaves the phone because of them.</p>
+
+<h2>Saved connections</h2>
+<p>The addresses and ports of the network connections you save, and the names and addresses of the Bluetooth LE devices you've connected to (so you can reconnect without a scan), are stored only on your phone.</p>
 
 <h2>Session logs and files you save</h2>
-<p>If you turn on session logging, logs are saved in the app's own storage on your phone and are deleted when you uninstall the app. They are left out of Android's backup and device transfer. A log leaves the app's storage only when you choose to: "Save log as" writes a copy where you pick, and "Share" sends it to the app you pick. The Raspberry Pi host script and the Arduino program are saved to your Downloads folder or shared the same way, only when you ask.</p>
+<p>If you turn on session logging, logs are saved in the app's own storage on your phone and are deleted when you uninstall the app. They are left out of Android's backup and device transfer. A log leaves the app's storage only when you choose to: "Save log as" writes a copy where you pick, and "Share" sends it to the app you pick. CSV files you export (a session's messages as a spreadsheet file) are saved or shared the same way, only by you. The Raspberry Pi host script and the Arduino program are saved to your Downloads folder or shared the same way, only when you ask.</p>
 
 <h2>Information stored on your device</h2>
 <p>Your settings, macros, command history and saved connections are stored only on your phone. If you use Android's device backup, Android may include them in your backup (session logs are excluded).</p>
 
 <h2>Internet access</h2>
-<p>The app uses the internet for three things: Google Play's in-app update and in-app review features; the network connections you make to your own devices; and the "Hardware that works" link, which opens your browser at go.autonomy-lab.com, our server, which forwards you to our hardware page. For that link our server counts the visit with the time and your language only; it doesn't keep your IP address. Google may collect information such as device details and your IP address when its update and review features run, as described in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+<p>The app uses the internet for three things: Google Play's in-app update and in-app review features; the network connections you make to your own devices; and the "Hardware that works" and "Which adapter do I need?" links, which open our hardware page on autonomy-lab.com in your browser. The app counts nothing about these links; your visit to our website is covered by the <a href="/privacy/website">website privacy policy</a>. Google may collect information such as device details and your IP address when its update and review features run, as described in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
 
 <h2>Email</h2>
 <p>"Report a problem", "Suggest an idea" and "Contact us" open your email app with a draft to hello@autonomy-lab.com. Every draft starts with the app version, the Android version, the phone model and the kind of link in use (for example "USB serial, Ch34x, 115200 8N1", "Bluetooth" or "not connected"); it never includes addresses such as IP or Bluetooth addresses or host names. Nothing is sent unless you send the email, and we use what you send only to reply and improve the app.</p>

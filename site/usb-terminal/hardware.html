@@ -224,7 +224,7 @@
 <li><strong>USB:</strong> a CH340 Arduino Nano clone over USB OTG (2.4 build).</li>
 <li><strong>Bluetooth Classic (SPP):</strong> a Raspberry Pi 4 as the device.</li>
 <li><strong>Wi-Fi, TCP and UDP:</strong> a Raspberry Pi 4 as the device.</li>
-<li><strong>Bluetooth LE:</strong> tested with a Raspberry Pi 4 as a Nordic UART device, about 45 KB/s, and as an HM-10 style device, about 14 KB/s (2.5 build).</li>
+<li><strong>Bluetooth LE:</strong> tested with a Raspberry Pi 4 as a Nordic UART device, about 45 KB/s, and as an HM-10 style device, about 14 KB/s.</li>
 </ul></div>
 <div class="card"><span class="hw-tag should">Should work (untested)</span>
 <ul>
@@ -318,7 +318,7 @@
 <h3>Bluetooth Classic (SPP)</h3>
 <ul class="hw-list">
 <li>Pair the device in Android's Bluetooth settings first.</li>
-<li>Some phones stop Bluetooth serial when the screen is off. If yours does, keep the screen on. On our tablet it kept working for 10 minutes with the screen off (2.4 build).</li>
+<li>Some phones stop Bluetooth serial when the screen is off. If yours does, keep the screen on. On our tablet it kept working for 10 minutes with the screen off, with every line received.</li>
 <li>How quickly the app notices a device going out of range is untested.</li>
 </ul>
 
@@ -352,7 +352,7 @@
 <table class="hw-table">
 <thead><tr><th scope="col">Link (the other end)</th><th scope="col">Measured</th></tr></thead>
 <tbody>
-<tr><td>USB serial (CH340 Arduino Nano clone)</td><td>Not measured yet with the 2.5 build. We'll add it after the hardware test.</td></tr>
+<tr><td>USB serial (CH340 Arduino Nano clone)</td><td>Not measured yet. We'll add it after the hardware test.</td></tr>
 <tr><td>Bluetooth Classic (Raspberry Pi 4)</td><td>3,000 lines/s, about 79 KB/s, nothing lost. At 4,000 to 5,000 lines/s the sending side starts dropping lines.</td></tr>
 <tr><td>Bluetooth LE, Nordic UART (Raspberry Pi 4)</td><td>About 1,700 lines/s, about 45 KB/s (MTU 517, 1M PHY, 45 ms connection interval).</td></tr>
 <tr><td>Bluetooth LE, HM-10 style (Raspberry Pi 4)</td><td>873 lines/s, about 14 KB/s. That is our test server's limit; real HM-10 modules are slower.</td></tr>

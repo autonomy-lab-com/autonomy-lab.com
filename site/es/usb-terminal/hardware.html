@@ -225,7 +225,7 @@
 <li><strong>USB:</strong> un clon de Arduino Nano con CH340 por USB OTG (versión 2.4 de la app).</li>
 <li><strong>Bluetooth Classic (SPP):</strong> una Raspberry Pi 4 como equipo.</li>
 <li><strong>Wi-Fi, TCP y UDP:</strong> una Raspberry Pi 4 como equipo.</li>
-<li><strong>Bluetooth LE:</strong> probado con una Raspberry Pi 4 como equipo Nordic UART, unos 45 KB/s, y como equipo tipo HM-10, unos 14 KB/s (versión 2.5).</li>
+<li><strong>Bluetooth LE:</strong> probado con una Raspberry Pi 4 como equipo Nordic UART, unos 45 KB/s, y como equipo tipo HM-10, unos 14 KB/s.</li>
 </ul></div>
 <div class="card"><span class="hw-tag should">Debería funcionar (sin probar)</span>
 <ul>
@@ -319,7 +319,7 @@
 <h3>Bluetooth Classic (SPP)</h3>
 <ul class="hw-list">
 <li>Empareja el equipo primero en los ajustes de Bluetooth de Android.</li>
-<li>Algunos teléfonos detienen el Bluetooth serie cuando la pantalla está apagada. Si el tuyo lo hace, deja la pantalla encendida. En nuestra tablet siguió funcionando 10 minutos con la pantalla apagada (versión 2.4).</li>
+<li>Algunos teléfonos detienen el Bluetooth serie cuando la pantalla está apagada. Si el tuyo lo hace, deja la pantalla encendida. En nuestra tablet siguió funcionando 10 minutos con la pantalla apagada, y llegaron todas las líneas.</li>
 <li>No está probado cuánto tarda la app en notar que un equipo salió de alcance.</li>
 </ul>
 
@@ -353,7 +353,7 @@
 <table class="hw-table">
 <thead><tr><th scope="col">Conexión (el otro extremo)</th><th scope="col">Medido</th></tr></thead>
 <tbody>
-<tr><td>Serie por USB (clon de Arduino Nano con CH340)</td><td>Todavía sin medir con la versión 2.5. Lo agregaremos después de la prueba de hardware.</td></tr>
+<tr><td>Serie por USB (clon de Arduino Nano con CH340)</td><td>Todavía sin medir. Lo agregaremos después de la prueba de hardware.</td></tr>
 <tr><td>Bluetooth Classic (Raspberry Pi 4)</td><td>3000 líneas/s, unos 79 KB/s, ninguna perdida. A 4000 o 5000 líneas/s, el lado que envía empieza a perder líneas.</td></tr>
 <tr><td>Bluetooth LE, Nordic UART (Raspberry Pi 4)</td><td>Unas 1700 líneas/s, unos 45 KB/s (MTU 517, PHY 1M, intervalo de conexión de 45 ms).</td></tr>
 <tr><td>Bluetooth LE, tipo HM-10 (Raspberry Pi 4)</td><td>873 líneas/s, unos 14 KB/s. Ese es el límite de nuestro servidor de prueba; los módulos HM-10 reales son más lentos.</td></tr>

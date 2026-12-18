@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://autonomy-lab.com/es/privacy/usb-terminal">
+<link rel="alternate" hreflang="en" href="https://autonomy-lab.com/privacy/usb-terminal">
+<link rel="alternate" hreflang="es" href="https://autonomy-lab.com/es/privacy/usb-terminal">
+<link rel="icon" href="/images/alab_logo.png">
+<title>USB Terminal++ – Política de privacidad</title>
+<!-- La versión en español de /privacy/usb-terminal (app 2.5): el mismo contenido, sección por sección. Cambia las dos
+     juntas. Los nombres de botones y permisos son los del español de la app (res/values-es): Dispositivos cercanos,
+     Buscar, "Conectado a …", Desconectar, "Guardar el registro como...", Compartir, "Hardware que funciona",
+     "¿Qué adaptador necesito?", "Informar un problema", "Sugerir una idea", "Contáctanos".
+     Google Play y la app enlazan la página en inglés; esta se enlaza desde ella y desde /es/usb-terminal/hardware. -->
+<style>
+  body { font: 16px/1.55 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1d1d1f; }
+  h1 { font-size: 1.6rem; margin-bottom: .2rem; }
+  h2 { font-size: 1.1rem; margin-top: 1.8rem; }
+  .muted { color: #5f6368; }
+</style>
+</head>
+<body>
+<p class="muted"><a href="/privacy/">Políticas de privacidad</a> · <a href="/es/">Autonomy Lab</a> · <a href="/privacy/usb-terminal" hreflang="en" lang="en">English</a></p>
+<h1>USB Terminal++ – Política de privacidad</h1>
+<p class="muted">Vigente desde el 17 de diciembre de 2026, para la versión 2.5. Se aplica a la app de Android USB Terminal++ (antes USB Terminal (Open Accessory); paquete com.jorgegiance.usbtesting), publicada en Google Play por Jorge Prado.</p>
+
+<h2>Resumen</h2>
+<p>La app no recopila datos y no comparte datos. No tiene cuenta, anuncios ni analíticas. No nos envía tu información personal ni los datos de tus dispositivos, y no los vendemos ni los compartimos.</p>
+
+<h2>Datos de tus dispositivos</h2>
+<p>Los datos que envías y recibes por USB (adaptadores serie, placas Arduino, hosts Android Open Accessory como una Raspberry Pi), por Bluetooth (módulos serie emparejados y dispositivos Bluetooth LE) o por la red (conexiones TCP y UDP) van solo entre tu teléfono y tus propios dispositivos, a las direcciones que tú escribes. Se procesan en tu teléfono para mostrarlos en la terminal y en la gráfica, y nunca se nos envían.</p>
+
+<h2>Bluetooth</h2>
+<p>En Android 12 y posteriores, la app pide el permiso "Dispositivos cercanos" cuando usas su pestaña Bluetooth. Lo usa solo para listar los dispositivos que ya emparejaste, para buscar dispositivos Bluetooth LE cuando tocas Buscar y para conectarse al que elijas. La app le declara a Android que nunca usa las búsquedas de Bluetooth para saber tu ubicación ("never for location").</p>
+
+<h2>Búsqueda de Bluetooth LE</h2>
+<p>La app busca dispositivos Bluetooth LE solo cuando tocas Buscar, durante 10 segundos o hasta que la detengas. Los nombres y las intensidades de señal que encuentra se muestran en tu pantalla; no se guardan ni se envían a ningún lado. En Android 6 a 11, Android exige el permiso de ubicación para buscar dispositivos Bluetooth LE, así que la app lo pide solo cuando tocas Buscar. La app no lee ninguna ubicación: nunca le pregunta a Android dónde estás.</p>
+
+<h2>Conexiones en segundo plano</h2>
+<p>Mientras una conexión está conectada, conectándose o reconectándose, la app la mantiene abierta cuando sales de la app, con un servicio en primer plano y una notificación permanente que lo indica ("Conectado a …") y tiene un botón Desconectar. En Android 13 y posteriores, la app pide una vez permiso para mostrar notificaciones; si lo niegas, la conexión funciona igual. El servicio y su notificación solo mantienen la conexión abierta en tu teléfono: ningún dato sale del teléfono por ellos.</p>
+
+<h2>Conexiones guardadas</h2>
+<p>Las direcciones y los puertos de las conexiones de red que guardas, y los nombres y las direcciones de los dispositivos Bluetooth LE a los que te conectaste (para que puedas reconectarte sin buscar), se guardan solo en tu teléfono.</p>
+
+<h2>Registros de sesión y archivos que guardas</h2>
+<p>Si activas el registro de sesión, los registros se guardan en el almacenamiento propio de la app en tu teléfono y se borran cuando desinstalas la app. Quedan fuera de la copia de seguridad de Android y de la transferencia entre dispositivos. Un registro sale del almacenamiento de la app solo cuando tú lo decides: "Guardar el registro como..." escribe una copia donde tú elijas, y "Compartir el registro" lo envía a la app que tú elijas. Los archivos CSV que exportas (los mensajes de una sesión como archivo de hoja de cálculo) se guardan o se comparten de la misma manera, solo por ti. El script host para Raspberry Pi y el programa para Arduino se guardan en tu carpeta Descargas o se comparten de la misma manera, solo cuando tú lo pides.</p>
+
+<h2>Información guardada en tu dispositivo</h2>
+<p>Tus ajustes, macros, historial de comandos y conexiones guardadas se guardan solo en tu teléfono. Si usas la copia de seguridad de Android, Android puede incluirlos en tu copia (los registros de sesión quedan excluidos).</p>
+
+<h2>Acceso a internet</h2>
+<p>La app usa internet para tres cosas: las funciones de actualización y de reseña dentro de la app de Google Play; las conexiones de red que haces a tus propios dispositivos; y los enlaces "Hardware que funciona" y "¿Qué adaptador necesito?", que abren nuestra <a href="/es/usb-terminal/hardware">página de hardware</a> en autonomy-lab.com en tu navegador. La app no cuenta nada sobre estos enlaces; tu visita a nuestro sitio web está cubierta por la <a href="/privacy/website">política de privacidad del sitio web</a> (en inglés). Google puede recopilar información como datos del dispositivo y tu dirección IP cuando funcionan sus funciones de actualización y de reseña, como se describe en la <a href="https://policies.google.com/privacy">Política de Privacidad de Google</a>.</p>
+
+<h2>Correo electrónico</h2>
+<p>"Informar un problema", "Sugerir una idea" y "Contáctanos" abren tu app de correo con un borrador para hello@autonomy-lab.com. Cada borrador empieza con la versión de la app, la versión de Android, el modelo del teléfono y el tipo de conexión en uso (por ejemplo "USB serial, Ch34x, 115200 8N1", "Bluetooth" o "not connected"; esas líneas van en inglés); nunca incluye direcciones como las direcciones IP o Bluetooth ni nombres de host. No se envía nada a menos que tú envíes el correo, y usamos lo que envías solo para responderte y mejorar la app.</p>
+
+<h2>Pagos</h2>
+<p>Hoy la app no tiene compras. Si se agregan funciones pagas, pasarán por la facturación de Google Play, procesada por Google. Nunca recibimos los datos de tu pago.</p>
+
+<h2>Niños</h2>
+<p>La app no está dirigida a niños menores de 13 años, y no recopilamos información de niños a sabiendas.</p>
+
+<h2>Cambios</h2>
+<p>Si esta política cambia, la nueva versión se publicará en esta dirección con una nueva fecha de vigencia.</p>
+
+<h2>Contacto</h2>
+<p>Preguntas: <a href="mailto:hello@autonomy-lab.com">hello@autonomy-lab.com</a></p>
+</body>
+</html>

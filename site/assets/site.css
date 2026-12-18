@@ -145,7 +145,7 @@ section.notice { padding: 14px 0; background: #fff6e2; border-bottom: 1px solid 
 .hw-tag.ok { color: var(--green); background: #e5f0e8; }
 .hw-tag.should { color: #4a544f; background: #eef1ef; }
 .hw-tag.no { color: #a51f1f; background: #fdecea; }
-/* Tables: two or three short columns; long words and the [[MEASURED]] notes wrap inside the cell */
+/* Tables: two or three short columns; long words and the measured-speed notes wrap inside the cell */
 .hw-table { border-collapse: collapse; width: 100%; max-width: 820px; margin: 8px 0 16px; font-size: 16px; }
 .hw-table th, .hw-table td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .hw-table th { color: var(--green-dark); }

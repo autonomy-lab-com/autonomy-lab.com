@@ -36,7 +36,8 @@ Candidate and employer data is personal data: keep it in Netlify/email or the pr
 - `/privacy/space-weather-tracker` and `/privacy/usb-terminal`: linked from Google Play (App content > Privacy policy) and from inside both Android apps.
 - `/privacy/website`: linked from every form.
 - `/usb-terminal/hardware` and `/es/usb-terminal/hardware`: opened directly by the USB Terminal++ app (2.5 and later,
-  "Which adapter do I need?" and "Hardware that works"). Their `[[MEASURED: ...]]` placeholders must be filled before a push.
+  "Which adapter do I need?" and "Hardware that works"). Their measured numbers are the 2.5 build's (Dec 17 and 18, 2026);
+  USB serial is still "not measured yet" there until the hardware test.
 
 ## Accounts
 Domain at Squarespace (auto-renew, locked), DNS at Squarespace, hosting on Netlify (team `labautonomy`), code in the GitHub organization `autonomy-lab-com`.

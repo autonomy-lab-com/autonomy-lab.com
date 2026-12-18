@@ -14,9 +14,9 @@
      do I need?" and "Hardware that works" open this address directly, no redirect, nothing counted).
      Rules for this page:
      - Only what is true. "Tested on our bench" means we ran it; everything else says "Should work" or "untested".
-     - A double-bracket MEASURED placeholder marks a number the 2.5 build measures (BUILD-PROGRESS.md in the app repo). Fill every one,
-       in this page and in /es/usb-terminal/hardware, before the site is pushed.
-       TODO: fill the MEASURED placeholders at the 2.5.0 release (grep "\[\[MEASURED" finds them all); delete a line if its test didn't pass.
+     - The measured numbers (steps 3 and 5) are the 2.5 build's, measured Dec 17 and 18, 2026 on the Galaxy Tab A9+ against a
+       Raspberry Pi 4. They replaced the double-bracket MEASURED placeholders; keep them the same in /es/usb-terminal/hardware.
+       TODO: USB serial and USB accessory weren't measured in that round: add them after the hardware test.
      - Step 5 uses the same words as the app's Help page "What this app can and can't do" (H2): change both together.
      - Shopping links are plain store searches: no affiliate tags, no tracking parameters.
      - Never sell, price or mention the app's own paid items (Google Play's payments policy).
@@ -224,7 +224,7 @@
 <li><strong>USB:</strong> a CH340 Arduino Nano clone over USB OTG (2.4 build).</li>
 <li><strong>Bluetooth Classic (SPP):</strong> a Raspberry Pi 4 as the device.</li>
 <li><strong>Wi-Fi, TCP and UDP:</strong> a Raspberry Pi 4 as the device.</li>
-<li><strong>Bluetooth LE:</strong> tested with a Raspberry Pi 4 as a Nordic UART device, [[MEASURED: BLE Nordic UART KB/s]], and as an HM-10 style device, [[MEASURED: BLE HM-10 style KB/s]].</li>
+<li><strong>Bluetooth LE:</strong> tested with a Raspberry Pi 4 as a Nordic UART device, about 45 KB/s, and as an HM-10 style device, about 14 KB/s (2.5 build).</li>
 </ul></div>
 <div class="card"><span class="hw-tag should">Should work (untested)</span>
 <ul>
@@ -342,23 +342,28 @@
 <ul class="hw-list">
 <li>Links stay open when you leave the app, with a notification that says so. Disconnect in the notification ends the link.</li>
 <li>Repeating macros stop when the app leaves the screen.</li>
-<li>On our tablet with the screen off: [[MEASURED: links that stayed connected 10 minutes with the screen off]].</li>
+<li>On our tablet with the screen off for 10 minutes and Android's battery saving (Doze) forced on, with one line a second coming in, every line arrived: Wi-Fi TCP 627 of 627, Wi-Fi UDP 626 of 626, Bluetooth Classic 626 of 626, Bluetooth LE 627 of 627. USB: not measured yet.</li>
+<li>When a Wi-Fi or Bluetooth link drops, the app tries again by itself about 1, 3, 8, 18 and 48 seconds later, then every 30 seconds, and gives up after 5 minutes. On our tablet it was connected again about 5 seconds after Wi-Fi came back, and 2 seconds (Bluetooth Classic) or 8 seconds (Bluetooth LE) after Bluetooth came back.</li>
+<li>When the network goes away without telling the phone (no error), the app noticed after about 100 seconds while it was on screen. With the screen off it can take longer than 2 minutes.</li>
 </ul>
 
 <h3>Speed</h3>
-<p>Measured on our bench with the 2.5 build, on a Samsung Galaxy Tab A9+ (Android 16):</p>
+<p>Measured on our bench with the 2.5 build on Dec 17 and 18, 2026, on a Samsung Galaxy Tab A9+ (SM-X210, Android 16), with lines of about 26 bytes and the chart screen open:</p>
 <table class="hw-table">
 <thead><tr><th scope="col">Link (the other end)</th><th scope="col">Measured</th></tr></thead>
 <tbody>
-<tr><td>USB serial (CH340 Arduino Nano clone)</td><td>[[MEASURED: USB serial, highest baud with nothing lost, and KB/s]]</td></tr>
-<tr><td>Bluetooth Classic (Raspberry Pi 4)</td><td>[[MEASURED: Bluetooth Classic KB/s]]</td></tr>
-<tr><td>Bluetooth LE, Nordic UART (Raspberry Pi 4)</td><td>[[MEASURED: BLE Nordic UART KB/s]]</td></tr>
-<tr><td>Bluetooth LE, HM-10 style (Raspberry Pi 4)</td><td>[[MEASURED: BLE HM-10 style KB/s]]</td></tr>
-<tr><td>Wi-Fi, TCP (Raspberry Pi 4)</td><td>[[MEASURED: TCP KB/s]]</td></tr>
-<tr><td>Wi-Fi, UDP (Raspberry Pi 4)</td><td>[[MEASURED: UDP KB/s]]</td></tr>
+<tr><td>USB serial (CH340 Arduino Nano clone)</td><td>Not measured yet with the 2.5 build. We'll add it after the hardware test.</td></tr>
+<tr><td>Bluetooth Classic (Raspberry Pi 4)</td><td>3,000 lines/s, about 79 KB/s, nothing lost. At 4,000 to 5,000 lines/s the sending side starts dropping lines.</td></tr>
+<tr><td>Bluetooth LE, Nordic UART (Raspberry Pi 4)</td><td>About 1,700 lines/s, about 45 KB/s (MTU 517, 1M PHY, 45 ms connection interval).</td></tr>
+<tr><td>Bluetooth LE, HM-10 style (Raspberry Pi 4)</td><td>873 lines/s, about 14 KB/s. That is our test server's limit; real HM-10 modules are slower.</td></tr>
+<tr><td>Bluetooth LE, a device that sends by indications (Raspberry Pi 4)</td><td>About 43 lines/s, about 1.1 KB/s.</td></tr>
+<tr><td>Wi-Fi, TCP (Raspberry Pi 4)</td><td>20,000 lines/s, about 525 KB/s, nothing lost. That is the most our test sender can send, so the real limit is higher.</td></tr>
+<tr><td>Wi-Fi, UDP (Raspberry Pi 4)</td><td>20,000 lines/s, about 530 KB/s, nothing lost. That is the most our test sender can send, so the real limit is higher.</td></tr>
 </tbody>
 </table>
-<p>Data the phone can't keep up with is counted and shown ("Data lost: <var>N</var> bytes"), never dropped silently.</p>
+<p>These numbers come from one tablet and one test device. Other phones, tablets and boards will give different numbers.</p>
+<p>The link is the limit, not the app: on the tablet, the app's own decoder handled 1,180,588 lines a second, and a 60-second run at 228 KB/s lost nothing.</p>
+<p>Data the phone can't keep up with is counted and shown ("Data lost: <var>N</var> bytes"), never dropped silently. We tested it with a flood of 14 MB/s: the app said "Data lost" with the number of bytes and kept running.</p>
 
 <h3>Not supported</h3>
 <ul class="hw-list">

@@ -35,6 +35,7 @@ Candidate data is personal data: keep it in Netlify/email or the private tracker
 
 ## Pages other systems depend on — do not move or rename
 - `/privacy/space-weather-tracker` and `/privacy/usb-terminal`: linked from Google Play (App content > Privacy policy) and from inside both Android apps.
+- `/privacy/cnc` (CNC Control) and `/privacy/soundbench` (SoundBench): added Dec 18 2026 for their Play listings and in-app links. English only for now. SoundBench's page has no ads or payments section: add one before either ships.
 - `/privacy/bloom-and-bite`, `/terms/bloom-and-bite` and `/bloom-and-bite/delete-account`: linked from Google Play and from the game Bloom & Bite. Each page is in English and Spanish (`#es`).
 - `/privacy/website`: linked from every form.
 - `/.well-known/assetlinks.json` and `/c/*`: Bloom & Bite's challenge links. The file lists the signing keys Android accepts. It holds only the

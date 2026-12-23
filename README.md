@@ -1,6 +1,6 @@
 # autonomy-lab.com
 
-Website for Autonomy Lab: controls training and technician placement.
+Website for Autonomy Lab: controls training and career help for technicians.
 
 ## How it works
 - Plain HTML and one stylesheet (`site/assets/site.css`). No build step.
@@ -15,15 +15,16 @@ Submissions appear in Netlify > Forms and are emailed to lab.autonomy@gmail.com.
 | Form name | Page(s) | Purpose |
 |---|---|---|
 | `intro-session` | /training, /es/formacion | Sign-ups for the free sessions |
-| `employer` | /hire, /es/contratar | Employers describing a role |
-| `candidate` | /hire, /es/contratar | Technicians looking for work |
+| `candidate` | /career-help, /es/carrera | Technicians asking for career help (resume review) |
 | `contact` | /contact, /es/contacto | General messages |
+| `bloom-and-bite-delete` | /bloom-and-bite/delete-account | Players asking to delete their game account (the game has its own button; answer within 7 days) |
 | `self-check` | /self-check, /es/autoevaluacion | Self-check score, sent only if the person chooses to |
 
-`intro-session` and `self-check` have an optional `job-contact` checkbox (value `yes`). Only people who ticked it, or who
-sent the `candidate` form, may be contacted about jobs. Never share anyone's details with an employer without asking them first.
+`intro-session` and `self-check` have an optional `career-help` checkbox (value `yes`; named `job-contact` before Dec 4 2026).
+Only people who ticked it, or who sent the `candidate` form, get career-help follow-up. The site doesn't advertise to employers
+for now (the `employer` form and /hire were retired Dec 2026). Never share anyone's details with an employer without asking them first.
 
-Candidate and employer data is personal data: keep it in Netlify/email or the private tracker sheet, never in this repo.
+Candidate data is personal data: keep it in Netlify/email or the private tracker sheet, never in this repo.
 
 ## Self-check quiz
 - Pages: `/self-check` and `/es/autoevaluacion`. Engine: `site/assets/self-check.js` (the format is documented at the top of that file).
@@ -36,10 +37,14 @@ Candidate and employer data is personal data: keep it in Netlify/email or the pr
 - `/privacy/space-weather-tracker` and `/privacy/usb-terminal`: linked from Google Play (App content > Privacy policy) and from inside both Android apps.
 - `/es/privacy/usb-terminal`: the Spanish twin of `/privacy/usb-terminal` (same content; change both together). Linked from
   the English page and from `/es/usb-terminal/hardware`; Google Play and the app link the English one.
-- `/privacy/website`: linked from every form.
 - `/usb-terminal/hardware` and `/es/usb-terminal/hardware`: opened directly by the USB Terminal++ app (2.5 and later,
   "Which adapter do I need?" and "Hardware that works"). Their measured numbers are the 2.5 build's (Dec 17 and 18, 2026);
   USB serial is still "not measured yet" there until the hardware test.
+- `/privacy/cnc` (CNC Control) and `/privacy/soundbench` (SoundBench): added Dec 18 2026 for their Play listings and in-app links. English only for now. SoundBench's page has no ads or payments section: add one before either ships.
+- `/privacy/bloom-and-bite`, `/terms/bloom-and-bite` and `/bloom-and-bite/delete-account`: linked from Google Play and from the game Bloom & Bite. Each page is in English and Spanish (`#es`).
+- `/privacy/website`: linked from every form.
+- `/.well-known/assetlinks.json` and `/c/*`: Bloom & Bite's challenge links. The file lists the signing keys Android accepts. It holds only the
+  DEBUG key for now: add the release key's SHA-256 (Play Console > App integrity) before the game ships, and take the debug one out.
 
 ## Accounts
 Domain at Squarespace (auto-renew, locked), DNS at Squarespace, hosting on Netlify (team `labautonomy`), code in the GitHub organization `autonomy-lab-com`.

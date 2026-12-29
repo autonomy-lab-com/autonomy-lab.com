@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware que funciona con USB Terminal++ — Autonomy Lab</title>
+<meta name="description" content="¿RS-232 o TTL? ¿USB, Bluetooth o Wi-Fi? Qué adaptador, cable o módulo usar con la app de Android USB Terminal++, cómo conectarlo, qué probamos y qué revisar cuando no funciona.">
+<link rel="icon" href="/images/alab_logo.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://autonomy-lab.com/es/usb-terminal/hardware">
+<link rel="alternate" hreflang="en" href="https://autonomy-lab.com/usb-terminal/hardware">
+<link rel="alternate" hreflang="es" href="https://autonomy-lab.com/es/usb-terminal/hardware">
+<!-- Página de hardware de USB Terminal++, app 2.5 (spec 1.2 de la app, CR-72; CR-71 para el paso 5; CR-73: "Which
+     adapter do I need?" y "Hardware that works" abren esta dirección directamente cuando la app está en español,
+     sin redirección y sin contar nada).
+     Reglas: las mismas que la página en inglés (/usb-terminal/hardware), con el mismo contenido y los mismos anclajes.
+     - Solo lo que es cierto: "Probado en nuestro banco" significa que lo probamos; lo demás dice "Debería funcionar"
+       o "sin probar".
+     - Los números medidos (pasos 3 y 5) son los de la versión 2.5, medidos el 17 y 18 de diciembre de 2026 en la Galaxy Tab A9+
+       contra una Raspberry Pi 4. Reemplazaron los marcadores MEASURED; son los mismos que en la página en inglés (con coma decimal aquí).
+       TODO: serie por USB y accesorio USB no se midieron en esa ronda: agregarlos después de la prueba de hardware.
+     - Las frases entre comillas de la app y los nombres de sus botones (Buscar, Emparejados, Red, Líneas de control,
+       Informar un problema) son nuestra traducción: TODO: igualarlos con res/values-es/strings.xml de la app cuando exista.
+     - Sin enlaces de afiliado ni parámetros de seguimiento; nunca vender, poner precio ni mencionar los artículos
+       pagos de la app; solo palabras y dibujos propios (SVG en línea).
+     Estilos: la sección "USB Terminal++ hardware pages" de /assets/site.css. -->
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/es/"><img src="/images/alab_logo_cat.png" alt="" width="46" height="34"><span>Autonomy <b>Lab</b></span></a>
+<nav class="nav" aria-label="Main"><a href="/es/formacion">Formación</a><a href="/es/contratar">Contratar</a><a href="/es/acerca">Acerca</a><a href="/es/contacto">Contacto</a><a class="lang" href="/usb-terminal/hardware" hreflang="en">English</a></nav>
+</div></header>
+<main class="hw">
+<section class="page-hero"><div class="wrap">
+<h1>Hardware que funciona con USB Terminal++</h1>
+<p class="hw-ask">¿RS-232 o TTL? ¿USB, Bluetooth o Wi-Fi?</p>
+<p>Responde esas dos preguntas antes de comprar un cable. Los seis pasos de abajo te llevan del puerto de tu equipo a una conexión que funciona con la app de Android <a href="https://play.google.com/store/apps/details?id=com.jorgegiance.usbtesting">USB Terminal++</a>.</p>
+</div></section>
+
+<!-- Paso 1: elegir la conexión -->
+<section><div class="wrap">
+<nav class="hw-toc" aria-label="En esta página"><strong>En esta página</strong>
+<ol>
+<li><a href="#link">Elige la conexión</a></li>
+<li><a href="#buy">Qué comprar y cómo conectarlo</a></li>
+<li><a href="#tested">Probado, debería funcionar, no funciona</a></li>
+<li><a href="#fix">Cuando no funciona</a></li>
+<li><a href="#limits">Qué puede y qué no puede hacer la app</a></li>
+<li><a href="#app">Descarga la app</a></li>
+</ol></nav>
+
+<h2 id="link"><span class="hw-n">1</span>Elige la conexión</h2>
+<p class="lead">Empieza por lo que tiene el equipo.</p>
+<table class="hw-table">
+<thead><tr><th scope="col">En el equipo</th><th scope="col">Usa</th></tr></thead>
+<tbody>
+<tr><td>Un puerto DB-9 de 9 pines (PLC, variadores, medidores, básculas, instrumentos de laboratorio, equipos antiguos)</td><td>USB, con un adaptador USB a RS-232</td></tr>
+<tr><td>Pines marcados TX, RX y GND (Arduino, ESP32, módulos GPS y de sensores)</td><td>USB, con un adaptador USB a TTL al voltaje de la placa; o un módulo Bluetooth o Wi-Fi en esos pines</td></tr>
+<tr><td>Su propio puerto USB (Arduino, Raspberry Pi Pico, placas ESP32)</td><td>USB, con el cable de la placa y un adaptador USB OTG</td></tr>
+<tr><td>Bluetooth Classic (módulos tipo HC-05 o HC-06, el ESP32 original)</td><td>Bluetooth Classic</td></tr>
+<tr><td>Bluetooth LE (placas nRF52; ESP32-S3, C3 o C6; módulos tipo HM-10)</td><td>Bluetooth LE</td></tr>
+<tr><td>Wi-Fi o Ethernet (ESP32, ESP8266, un servidor serie, una Raspberry Pi)</td><td>Wi-Fi, por TCP o UDP</td></tr>
+<tr><td>Dos bornes marcados A y B (RS-485)</td><td>USB, con un adaptador USB a RS-485 (bytes en bruto; la app no habla Modbus)</td></tr>
+</tbody>
+</table>
+
+<div class="hw-cards">
+<div class="card"><h3>Serie por USB</h3><p>Lo mejor cuando puedes estar junto al equipo: un cable, sin emparejar, sin red. La única forma de llegar a un puerto RS-232 o TTL sin agregar un módulo.</p><p>Necesita un teléfono o tablet con USB host (OTG).</p></div>
+<div class="card"><h3>Bluetooth Classic</h3><p>Lo mejor para unos pocos metros sin cable, con un módulo tipo HC-05 o HC-06 o un ESP32 original (perfil de puerto serie, SPP).</p><p>Emparéjalo primero en los ajustes de Bluetooth de Android.</p></div>
+<div class="card"><h3>Bluetooth LE</h3><p>Lo mejor para placas a batería y módulos más nuevos: nRF52, ESP32-S3, C3 o C6, tipo HM-10.</p><p>Suele ser más lento que Classic, y solo se conectan los equipos con un servicio tipo UART.</p></div>
+<div class="card"><h3>Wi-Fi</h3><p>Lo mejor cuando el equipo ya está en tu red, o al otro lado de una sala o de un edificio, por TCP o UDP.</p><p>El teléfono y el equipo deben estar en la misma red.</p></div>
+</div>
+</div></section>
+
+<!-- Paso 2: voltaje, conexión y qué comprar para cada tipo de conexión -->
+<section class="soft"><div class="wrap">
+<h2 id="buy"><span class="hw-n">2</span>Qué comprar y cómo conectarlo</h2>
+
+<h3>Primero: ¿RS-232 o TTL?</h3>
+<p>Los dos llevan los mismos datos serie, con voltajes muy distintos. Revisa cuál tienes antes de conectar nada.</p>
+<ul class="hw-list">
+<li><strong>Serie TTL</strong> está en placas y módulos, en pines marcados TX, RX y GND. Va de 0 V al voltaje de alimentación de la placa, 3,3 V o 5 V, y en reposo queda en alto. La mayoría de las placas más nuevas (ESP32, ESP8266, Raspberry Pi Pico, módulos Bluetooth) trabajan a 3,3 V; los Arduino Uno, Nano y Mega clásicos, a 5 V.</li>
+<li><strong>RS-232</strong> es el puerto DB-9 de 9 pines de PLC, variadores, medidores, básculas, instrumentos de laboratorio y equipos antiguos. Un bit 1 es de −3 a −15 V, un bit 0 de +3 a +15 V (unos ±12 V en equipos antiguos), y en reposo la línea queda en negativo.</li>
+<li><strong>RS-485</strong> tiene dos bornes marcados A y B, a menudo con una tierra, y es común en controladores y medidores. Necesita un adaptador USB a RS-485; la app envía y muestra los bytes en bruto.</li>
+</ul>
+
+<figure class="hw-fig">
+<svg viewBox="0 0 320 278" width="320" height="278" role="img" aria-labelledby="volt-t volt-d" xmlns="http://www.w3.org/2000/svg" font-size="12" fill="#1d2320">
+<title id="volt-t">Niveles de voltaje: serie TTL frente a RS-232</title>
+<desc id="volt-d">La serie TTL se queda entre 0 y 3,3 voltios, o entre 0 y 5 voltios. RS-232 usa de más 3 a más 15 voltios para un bit 0, y de menos 3 a menos 15 voltios para un bit 1 y en reposo; los equipos antiguos usan unos más y menos 12 voltios. Entre menos 3 y más 3 voltios no es un nivel RS-232 válido.</desc>
+<g stroke="#5b6660"><line x1="60" y1="35" x2="60" y2="245"/><line x1="55" y1="35" x2="60" y2="35"/><line x1="55" y1="56" x2="60" y2="56"/><line x1="55" y1="105" x2="60" y2="105"/><line x1="55" y1="224" x2="60" y2="224"/><line x1="55" y1="245" x2="60" y2="245"/><line x1="60" y1="140" x2="214" y2="140"/></g>
+<g stroke="#7f8a84" stroke-dasharray="4 4"><line x1="60" y1="56" x2="312" y2="56"/><line x1="60" y1="224" x2="312" y2="224"/></g>
+<g text-anchor="end" fill="#5b6660"><text x="52" y="39">+15 V</text><text x="52" y="60">+12</text><text x="52" y="109">+5</text><text x="52" y="144">0 V</text><text x="52" y="228">−12</text><text x="52" y="249">−15 V</text></g>
+<g fill="#e5f0e8" stroke="#1a5129" stroke-width="1.5"><rect x="74" y="116.9" width="60" height="23.1"/><rect x="146" y="105" width="60" height="35"/></g>
+<g text-anchor="middle" font-weight="700" fill="#1a5129"><text x="104" y="110">3,3 V</text><text x="176" y="98">5 V</text></g>
+<g fill="#fdecea" stroke="#c62828" stroke-width="1.5"><rect x="222" y="35" width="88" height="84"/><rect x="222" y="161" width="88" height="84"/></g>
+<g text-anchor="middle"><text x="266" y="74" font-weight="700">bit 0</text><text x="266" y="91" font-size="11">+3 a +15 V</text><text x="266" y="195" font-weight="700">bit 1</text><text x="266" y="210" font-size="11">y en reposo</text><text x="266" y="226" font-size="11">−3 a −15 V</text><text x="266" y="144" font-size="11" fill="#5b6660">no válido</text></g>
+<g text-anchor="middle" font-weight="700"><text x="104" y="268">TTL 3,3 V</text><text x="176" y="268">TTL 5 V</text><text x="266" y="268">RS-232</text></g>
+</svg>
+<figcaption>TTL se queda entre 0 V y su alimentación. RS-232 llega varias veces más lejos, y por debajo de cero.</figcaption>
+</figure>
+
+<p class="hw-warn"><strong>Por qué mezclarlos daña las placas:</strong> una entrada TTL está hecha para 0 V hasta su propia alimentación. Los +12 V y −12 V de RS-232 están muy fuera de eso y pueden destruir el pin, o el chip entero, en cuanto los conectas. Aunque nada se queme, los niveles están invertidos, así que los datos salen como basura. Lo mismo pasa con 5 V en un pin de 3,3 V: ajusta el adaptador a 3,3 V (la mayoría tiene un jumper o un interruptor) o agrega un convertidor de nivel. Una salida de 3,3 V en una placa de 5 V normalmente se lee bien.</p>
+
+<h3>Conexión: TX a RX, tierra con tierra</h3>
+<ul class="hw-list">
+<li>El TX del adaptador va al RX del equipo, y el TX del equipo al RX del adaptador.</li>
+<li>Tierra con tierra, siempre. Sin ella, el receptor no puede leer los niveles.</li>
+<li>Nada de 5 V en un pin de 3,3 V.</li>
+<li>Deja sin conectar el pin VCC del adaptador si la placa tiene su propia alimentación. Úsalo solo para alimentar una placa pequeña, al voltaje de la placa.</li>
+</ul>
+
+<figure class="hw-fig">
+<svg viewBox="0 0 320 218" width="320" height="218" role="img" aria-labelledby="ttl-t ttl-d" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="#1d2320">
+<title id="ttl-t">Conexión TTL: adaptador a placa</title>
+<desc id="ttl-d">El pin TX del adaptador va al pin RX de la placa, y el pin TX de la placa va al pin RX del adaptador, así que los dos cables de datos se cruzan. GND va a GND. Un cable punteado une VCC con VCC, solo para cuando la placa no tiene alimentación propia.</desc>
+<defs>
+<marker id="ttl-a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a6400"/></marker>
+<marker id="ttl-g" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a5129"/></marker>
+</defs>
+<g text-anchor="middle" font-weight="700"><text x="63" y="20">Adaptador</text><text x="257" y="20">Placa</text></g>
+<g text-anchor="middle" font-size="11" fill="#5b6660"><text x="63" y="36">USB a TTL</text><text x="257" y="36">o módulo</text></g>
+<g fill="#f4f7f5" stroke="#1a5129" stroke-width="1.5"><rect x="8" y="46" width="110" height="164" rx="8"/><rect x="202" y="46" width="110" height="164" rx="8"/></g>
+<g font-weight="700"><g text-anchor="end"><text x="108" y="78">GND</text><text x="108" y="116">TX</text><text x="108" y="154">RX</text><text x="108" y="192">VCC</text></g><text x="212" y="78">GND</text><text x="212" y="116">TX</text><text x="212" y="154">RX</text><text x="212" y="192">VCC</text></g>
+<line x1="122" y1="74" x2="198" y2="74" stroke="#1d2320" stroke-width="2.5"/>
+<line x1="122" y1="112" x2="195" y2="148.5" stroke="#9a6400" stroke-width="2.5" marker-end="url(#ttl-a)"/>
+<line x1="198" y1="112" x2="125" y2="148.5" stroke="#1a5129" stroke-width="2.5" marker-end="url(#ttl-g)"/>
+<line x1="122" y1="188" x2="198" y2="188" stroke="#5b6660" stroke-width="2" stroke-dasharray="5 4"/>
+<g><circle cx="118" cy="74" r="4"/><circle cx="118" cy="112" r="4"/><circle cx="118" cy="150" r="4"/><circle cx="118" cy="188" r="4"/><circle cx="202" cy="74" r="4"/><circle cx="202" cy="112" r="4"/><circle cx="202" cy="150" r="4"/><circle cx="202" cy="188" r="4"/></g>
+</svg>
+<figcaption>TTL: el adaptador ajustado al voltaje de la placa, TX y RX cruzados, tierra con tierra. El cable punteado de VCC, solo si la placa no tiene alimentación propia.</figcaption>
+</figure>
+
+<figure class="hw-fig">
+<svg viewBox="0 0 320 290" width="320" height="290" role="img" aria-labelledby="rs-t rs-d" xmlns="http://www.w3.org/2000/svg" font-size="12" fill="#1d2320">
+<title id="rs-t">RS-232: el conector DB-9 y su conexión</title>
+<desc id="rs-d">El conector DB-9 de 9 pines del adaptador visto de frente: pines 1 a 5 en la fila de arriba, 6 a 9 en la de abajo. El pin 2 es la entrada de datos (RXD), el pin 3 la salida de datos (TXD) y el pin 5 la tierra. Abajo: la salida de datos del adaptador va a la entrada del equipo, la salida del equipo va a la entrada del adaptador, y tierra con tierra.</desc>
+<defs>
+<marker id="rs-a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a6400"/></marker>
+<marker id="rs-g" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a5129"/></marker>
+</defs>
+<text x="160" y="17" text-anchor="middle" font-weight="700">Conector DB-9 del adaptador, de frente</text>
+<path d="M46 30H274L252 102H68Z" fill="#f4f7f5" stroke="#1d2320" stroke-width="2" stroke-linejoin="round"/>
+<g fill="#fff" stroke="#5b6660"><circle cx="84" cy="54" r="11"/><circle cx="198" cy="54" r="11"/><circle cx="103" cy="80" r="11"/><circle cx="141" cy="80" r="11"/><circle cx="179" cy="80" r="11"/><circle cx="217" cy="80" r="11"/></g>
+<circle cx="122" cy="54" r="11" fill="#1a5129"/><circle cx="160" cy="54" r="11" fill="#9a6400"/><circle cx="236" cy="54" r="11" fill="#1d2320"/>
+<g font-size="11" text-anchor="middle" fill="#5b6660"><text x="84" y="58">1</text><text x="198" y="58">4</text><text x="103" y="84">6</text><text x="141" y="84">7</text><text x="179" y="84">8</text><text x="217" y="84">9</text></g>
+<g font-size="11" text-anchor="middle" fill="#fff" font-weight="700"><text x="122" y="58">2</text><text x="160" y="58">3</text><text x="236" y="58">5</text></g>
+<circle cx="36" cy="120" r="6" fill="#1a5129"/><text x="46" y="124">2 RXD, entra</text>
+<circle cx="144" cy="120" r="6" fill="#9a6400"/><text x="154" y="124">3 TXD, sale</text>
+<circle cx="246" cy="120" r="6" fill="#1d2320"/><text x="256" y="124">5 GND</text>
+<text x="160" y="156" text-anchor="middle" font-weight="700">Salida a entrada, tierra con tierra</text>
+<g fill="#f4f7f5" stroke="#1a5129" stroke-width="1.5"><rect x="8" y="168" width="104" height="114" rx="8"/><rect x="208" y="168" width="104" height="114" rx="8"/></g>
+<g text-anchor="middle" font-weight="700"><text x="60" y="188">Adaptador</text><text x="260" y="188">Equipo</text></g>
+<g text-anchor="end"><text x="102" y="214">3 sale</text><text x="102" y="240">2 entra</text><text x="102" y="266">5 GND</text></g>
+<text x="218" y="214">entra</text><text x="218" y="240">sale</text><text x="218" y="266">GND</text>
+<line x1="116" y1="210" x2="201" y2="210" stroke="#9a6400" stroke-width="2.5" marker-end="url(#rs-a)"/>
+<line x1="204" y1="236" x2="119" y2="236" stroke="#1a5129" stroke-width="2.5" marker-end="url(#rs-g)"/>
+<line x1="116" y1="262" x2="204" y2="262" stroke="#1d2320" stroke-width="2.5"/>
+<g><circle cx="112" cy="210" r="4"/><circle cx="112" cy="236" r="4"/><circle cx="112" cy="262" r="4"/><circle cx="208" cy="210" r="4"/><circle cx="208" cy="236" r="4"/><circle cx="208" cy="262" r="4"/></g>
+</svg>
+<figcaption>RS-232: los pines 2 (entrada de datos), 3 (salida de datos) y 5 (tierra) hacen el trabajo. Si el puerto del equipo es macho como el del adaptador, normalmente es de tipo computadora: agrega un adaptador null-modem, que intercambia los pines 2 y 3 (y un cambiador de género si los conectores no encajan). Si es hembra, normalmente funciona un cable directo. ¿No sabes cuál? Prueba primero directo y luego con el null-modem.</figcaption>
+</figure>
+
+<h3>USB: qué comprar</h3>
+<ul class="hw-list">
+<li><strong>El chip:</strong> FTDI, Silicon Labs CP210x, WCH CH340 o CH341 (CH34x), o Prolific PL2303. La publicación debe nombrar el chip; la marca de la caja no importa. Las placas con su propio puerto USB (CDC, USB nativo) también son compatibles: Arduino Leonardo, Micro, Zero y MKR, Raspberry Pi Pico, ESP32-S2 y S3 por su puerto USB propio, Teensy. No hay que instalar drivers: la app las abre con el modo host USB de Android.</li>
+<li><strong>Para un puerto DB-9:</strong> un adaptador USB a RS-232 con DB-9 macho y niveles RS-232 reales (la publicación dice RS-232, no TTL). Un adaptador null-modem y un cambiador de género en la maleta te ahorran un viaje.</li>
+<li><strong>Para pines TX y RX:</strong> un adaptador USB a TTL con jumper o interruptor de 3,3 V / 5 V, y unos cables jumper.</li>
+<li><strong>Para una placa con puerto USB:</strong> basta con su propio cable USB; el chip de la placa hace el trabajo.</li>
+<li><strong>El cable al teléfono:</strong> un adaptador USB OTG que coincida con el puerto de tu teléfono (USB-C o micro-USB), o un cable OTG que vaya directo al equipo. Tiene que transmitir datos.</li>
+<li><strong>Alimentación:</strong> el teléfono puede alimentar una placa pequeña, no motores, calentadores ni placas de relés. Dales su propia fuente y une las tierras.</li>
+</ul>
+<p class="small shop">Busca en una tienda (búsquedas simples, sin enlaces de afiliado):
+<a href="https://www.amazon.com/s?k=USB+to+RS232+adapter+FTDI">USB a RS-232 (FTDI)</a> ·
+<a href="https://www.amazon.com/s?k=USB+to+TTL+adapter+CP2102">USB a TTL (CP2102)</a> ·
+<a href="https://www.amazon.com/s?k=USB+to+TTL+adapter+CH340">USB a TTL (CH340)</a> ·
+<a href="https://www.amazon.com/s?k=DB9+null+modem+adapter">Null-modem DB-9</a> ·
+<a href="https://www.amazon.com/s?k=USB+C+OTG+adapter">Adaptador OTG USB-C</a> ·
+<a href="https://www.amazon.com/s?k=USB+to+RS485+adapter">USB a RS-485</a></p>
+
+<h3>Bluetooth Classic: qué comprar</h3>
+<ul class="hw-list">
+<li><strong>El módulo:</strong> un módulo serie (SPP) tipo HC-05 o HC-06, o una placa con Bluetooth Classic como el ESP32 original. Los ESP32-S2, S3, C3 y C6 no tienen Bluetooth Classic.</li>
+<li><strong>Voltaje:</strong> el TX y el RX de estos módulos son de 3,3 V, aunque la placa de montaje acepte 5 V en VCC. En un Arduino de 5 V, pon un divisor en el RX del módulo: 1 kΩ del TX del Arduino al RX del módulo, 2 kΩ del RX del módulo a tierra.</li>
+<li><strong>Conexión:</strong> TX del módulo al RX de la placa, RX del módulo al TX de la placa (a través del divisor), tierra con tierra.</li>
+<li><strong>Velocidad serie:</strong> el módulo habla con tu placa a su propia velocidad, a menudo 9600 baudios de fábrica: ajusta el código de tu placa para que coincida. La velocidad en baudios de la app no aplica por Bluetooth.</li>
+<li><strong>Emparejar:</strong> emparéjalo primero en los ajustes de Bluetooth de Android (el PIN suele ser 1234 o 0000).</li>
+</ul>
+<p class="small shop">Busca en una tienda:
+<a href="https://www.amazon.com/s?k=HC-05+bluetooth+serial+module">Módulo HC-05</a> ·
+<a href="https://www.amazon.com/s?k=ESP32-WROOM-32+development+board">Placa ESP32 (original)</a></p>
+
+<h3>Bluetooth LE: qué comprar</h3>
+<ul class="hw-list">
+<li><strong>El módulo:</strong> cualquiera que ofrezca el Nordic UART Service, como una placa nRF52 o un ESP32, S3, C3 o C6 con un sketch de UART por BLE; o un módulo tipo HM-10 (servicio FFE0, característica FFE1).</li>
+<li><strong>Para tu propio firmware:</strong> el Nordic UART Service es <code>6E400001-B5A3-F393-E0A9-E50E24DCCA9E</code>; la app escribe en <code>6E400002-…</code> y escucha en <code>6E400003-…</code> (notify). El tipo HM-10 usa <code>FFE1</code> en ambos sentidos.</li>
+<li><strong>Voltaje y conexión:</strong> lógica de 3,3 V, conectado como el módulo Bluetooth Classic: TX a RX, un divisor en una placa de 5 V, tierra con tierra.</li>
+<li><strong>Velocidad serie:</strong> los módulos HM-10 hablan con tu placa a 9600 baudios de fábrica.</li>
+<li><strong>Sin emparejar:</strong> toca Buscar en la pestaña Bluetooth de la app, en Bluetooth LE.</li>
+</ul>
+<p class="small shop">Busca en una tienda:
+<a href="https://www.amazon.com/s?k=HM-10+BLE+module">Módulo tipo HM-10</a> ·
+<a href="https://www.amazon.com/s?k=nRF52840+development+board">Placa nRF52840</a> ·
+<a href="https://www.amazon.com/s?k=ESP32-C3+development+board">Placa ESP32-C3</a></p>
+
+<h3>Wi-Fi: qué comprar</h3>
+<ul class="hw-list">
+<li><strong>El puente:</strong> una placa ESP32 o ESP8266 con un puente serie a Wi-Fi (TCP o UDP), un servidor serie (serie a Ethernet o Wi-Fi), o una Raspberry Pi u otra computadora Linux con ser2net.</li>
+<li><strong>Voltaje:</strong> las placas ESP son de 3,3 V, así que baja con un divisor el TX de un equipo de 5 V antes del RX del ESP. Para un puerto RS-232, pon una placa convertidora RS-232 a TTL (tiene un chip convertidor de nivel, a menudo un MAX3232) entre el DB-9 y el ESP.</li>
+<li><strong>En la app:</strong> agrega la dirección IP y el puerto del equipo en la pestaña Red, como TCP o UDP. El teléfono se une a la misma Wi-Fi, o al punto de acceso propio del ESP.</li>
+</ul>
+<p class="small shop">Busca en una tienda:
+<a href="https://www.amazon.com/s?k=ESP8266+development+board">Placa ESP8266</a> ·
+<a href="https://www.amazon.com/s?k=serial+to+WiFi+device+server">Servidor serie</a> ·
+<a href="https://www.amazon.com/s?k=RS232+to+TTL+converter+MAX3232">Convertidor RS-232 a TTL</a></p>
+</div></section>
+
+<!-- Paso 3: solo lo que de verdad se probó dice "Probado". Igual que BUILD-PROGRESS.md de la app. -->
+<section><div class="wrap">
+<h2 id="tested"><span class="hw-n">3</span>Probado, debería funcionar, no funciona</h2>
+<div class="hw-cards">
+<div class="card"><span class="hw-tag ok">Probado en nuestro banco</span>
+<ul>
+<li><strong>Del lado del teléfono:</strong> una Samsung Galaxy Tab A9+ (Android 16).</li>
+<li><strong>USB:</strong> un clon de Arduino Nano con CH340 por USB OTG (versión 2.4 de la app).</li>
+<li><strong>Bluetooth Classic (SPP):</strong> una Raspberry Pi 4 como equipo.</li>
+<li><strong>Wi-Fi, TCP y UDP:</strong> una Raspberry Pi 4 como equipo.</li>
+<li><strong>Bluetooth LE:</strong> probado con una Raspberry Pi 4 como equipo Nordic UART, unos 45 KB/s, y como equipo tipo HM-10, unos 14 KB/s.</li>
+</ul></div>
+<div class="card"><span class="hw-tag should">Debería funcionar (sin probar)</span>
+<ul>
+<li>Adaptadores USB a RS-232 y USB a TTL con chips FTDI, CP210x, CH34x o PL2303.</li>
+<li>Placas CDC (USB nativo): Arduino Leonardo, Micro, Zero y MKR, Raspberry Pi Pico, ESP32-S2 y S3, Teensy.</li>
+<li>Adaptadores USB a RS-485 con esos chips (solo bytes en bruto).</li>
+<li>Módulos tipo HC-05 y HC-06 y el ESP32 original, por Bluetooth Classic.</li>
+<li>Otros módulos y placas Bluetooth LE Nordic UART y tipo HM-10.</li>
+<li>Puentes Wi-Fi con ESP32 y ESP8266, servidores serie, ser2net en Linux.</li>
+<li>Una Raspberry Pi como host Android Open Accessory, con el script de Python de la app.</li>
+<li>Otros teléfonos y tablets Android, y otras versiones de Android.</li>
+</ul></div>
+<div class="card"><span class="hw-tag no">Sabemos que no funciona</span>
+<ul>
+<li>Cables USB solo de carga: no tienen cables de datos, así que no aparece nada.</li>
+<li>Teléfonos y tablets sin USB host (OTG), para USB.</li>
+<li>Algunos chips clonados: no se comportan como el chip que copian.</li>
+<li>Un adaptador TTL en un puerto RS-232, o al revés: puede dañar la placa.</li>
+<li>Bluetooth Classic en los ESP32-S2, S3, C3 o C6: esos chips no lo tienen (usa Bluetooth LE en los S3, C3 y C6).</li>
+<li>Equipos Bluetooth Classic sin el perfil de puerto serie, como equipos de audio y teclados.</li>
+<li>Equipos Bluetooth LE sin un servicio Nordic UART o tipo HM-10.</li>
+<li>iPhone y iPad: la app es para Android.</li>
+</ul></div>
+</div>
+<p class="small">¿Un adaptador o módulo que te funciona, o que no? Cuéntanos en <a href="mailto:hello@autonomy-lab.com">hello@autonomy-lab.com</a>. Pasa a "Probado" solo cuando lo hayamos probado en nuestro banco.</p>
+</div></section>
+
+<!-- Paso 4: las cinco fallas más comunes. Las frases entre comillas son los mensajes de la app (spec 1.2, CR-71). -->
+<section class="soft"><div class="wrap">
+<h2 id="fix"><span class="hw-n">4</span>Cuando no funciona</h2>
+<p class="lead">Las cinco fallas más comunes, y qué revisar.</p>
+
+<h3>El equipo USB no aparece</h3>
+<ul class="checks">
+<li>El cable transmite datos. Los cables solo de carga se ven iguales pero no tienen cables de datos: prueba con uno que funcione con una computadora.</li>
+<li>El adaptador OTG está bien metido. Algunos teléfonos tienen un interruptor OTG en sus ajustes que se apaga solo después de un rato.</li>
+<li>Android pidió permiso para usar el equipo USB, y lo permitiste.</li>
+<li>Si la app dice "Este teléfono no admite dispositivos USB (no tiene USB host). Usa Bluetooth o Wi-Fi.", el teléfono no puede usar serie por USB.</li>
+<li>Si dice "<var>nombre</var> no es un dispositivo serie que la app conozca (FTDI, CP210x, CH34x, PL2303 o CDC)", usa un adaptador con uno de esos chips.</li>
+</ul>
+
+<h3>El texto llega ilegible</h3>
+<ul class="checks">
+<li>La velocidad en baudios, los bits de datos, la paridad y los bits de parada coinciden con el equipo. 8N1 es la configuración más común; 9600 y 115200 baudios, las velocidades más comunes.</li>
+<li>Los adaptadores CP210x y las placas CDC aceptan cualquier velocidad, así que una velocidad equivocada se ve como texto ilegible. Los adaptadores CH34x, FTDI y Prolific rechazan las velocidades que no pueden generar.</li>
+<li>No es RS-232 en un adaptador TTL, ni al revés: la señal llegaría invertida. Desconecta y revisa el paso 2.</li>
+<li>Por Bluetooth, la velocidad serie del módulo coincide con la de tu placa (módulos HM-10: 9600 de fábrica).</li>
+<li>Puede que los datos sean binarios, no texto: cambia el formato de visualización a HEX en los ajustes de la app.</li>
+</ul>
+
+<h3>Conectado, pero no llega nada</h3>
+<ul class="checks">
+<li>TX va a RX y RX a TX. Los cables invertidos son el error más común; en RS-232, prueba con un adaptador null-modem.</li>
+<li>La tierra está conectada con la tierra.</li>
+<li>El equipo envía por su cuenta. Algunos solo responden a un comando: envíalo con el fin de línea que espera el equipo (CR, LF o ambos).</li>
+<li>Algunos equipos necesitan DTR o RTS activados: actívalos en los ajustes serie de la app, en Líneas de control. Activar DTR reinicia la mayoría de las placas Arduino (Uno, Nano, Mega), así que espera un momento después de conectar.</li>
+</ul>
+
+<h3>El equipo Bluetooth no aparece o no se conecta</h3>
+<ul class="checks">
+<li>Bluetooth Classic: emparéjalo primero en los ajustes de Bluetooth de Android (el PIN suele ser 1234 o 0000) y luego elígelo en la pestaña Bluetooth de la app, en Emparejados.</li>
+<li>No está conectado a otro teléfono o computadora.</li>
+<li>Bluetooth LE: toca Buscar y permite Dispositivos cercanos. En Android 6 a 11, permite la ubicación y activa Ubicación; la app no usa tu ubicación.</li>
+<li>Si la app dice "<var>nombre</var> no ofrece un servicio serie que la app conozca (Nordic UART o tipo HM-10).", el equipo necesita un servicio tipo UART para conectarse.</li>
+<li>Está encendido y cerca.</li>
+</ul>
+
+<h3>Wi-Fi: "No se pudo conectar con …"</h3>
+<ul class="checks">
+<li>La app dice "No se pudo conectar con <var>host</var>. ¿El teléfono está en la misma Wi-Fi que el equipo? Las redes de invitados suelen bloquear esto." Pon el teléfono en la red del equipo, o en el punto de acceso propio del ESP, no en una red de invitados.</li>
+<li>Algunos routers bloquean el tráfico entre equipos (suele llamarse aislamiento de clientes o de AP): desactívalo o usa otra red.</li>
+<li>La dirección del equipo no cambió. Revísala en el equipo o en el router, y resérvala en el router para que no cambie.</li>
+<li>El puerto, y TCP o UDP, coinciden con la configuración del equipo.</li>
+<li>La Wi-Fi está activada: la app nunca llega a un equipo de tu red local por datos móviles.</li>
+</ul>
+</div></section>
+
+<!-- Paso 5: las mismas palabras que la página de Ayuda de la app "Qué puede y qué no puede hacer la app" (H2; CR-71). -->
+<section><div class="wrap">
+<h2 id="limits"><span class="hw-n">5</span>Qué puede y qué no puede hacer la app</h2>
+<p class="lead">Las mismas palabras que la página de Ayuda de la app, "Qué puede y qué no puede hacer la app".</p>
+
+<h3>USB</h3>
+<ul class="hw-list">
+<li>Necesita un teléfono o tablet con USB host (OTG), y un adaptador o cable OTG.</li>
+<li>Funciona con adaptadores FTDI, CP210x, CH34x y PL2303 y con placas CDC (USB nativo).</li>
+<li>Algunos clones no funcionan, y ningún cable solo de carga funciona.</li>
+<li>El teléfono solo puede alimentar placas pequeñas: nada de motores ni calentadores.</li>
+</ul>
+
+<h3>Bluetooth Classic (SPP)</h3>
+<ul class="hw-list">
+<li>Empareja el equipo primero en los ajustes de Bluetooth de Android.</li>
+<li>Algunos teléfonos detienen el Bluetooth serie cuando la pantalla está apagada. Si el tuyo lo hace, deja la pantalla encendida. En nuestra tablet siguió funcionando 10 minutos con la pantalla apagada, y llegaron todas las líneas.</li>
+<li>No está probado cuánto tarda la app en notar que un equipo salió de alcance.</li>
+</ul>
+
+<h3>Bluetooth LE</h3>
+<ul class="hw-list">
+<li>Solo se conectan directamente los equipos con un servicio tipo UART (Nordic UART o tipo HM-10).</li>
+<li>Suele ser más lento que Bluetooth Classic.</li>
+<li>Android necesita el permiso Dispositivos cercanos para buscar; en Android 6 a 11, el permiso de ubicación y Ubicación activada. La app nunca usa tu ubicación.</li>
+<li>El lado serie de los módulos HM-10 trabaja a 9600 baudios de fábrica.</li>
+</ul>
+
+<h3>Wi-Fi</h3>
+<ul class="hw-list">
+<li>El equipo y el teléfono deben estar en la misma red.</li>
+<li>Las redes de invitados y algunos routers bloquean el tráfico entre equipos.</li>
+<li>La app nunca llega a un equipo de tu red local por datos móviles.</li>
+<li>Las VPN, el hotspot de un teléfono y los datos móviles no están probados.</li>
+</ul>
+
+<h3>En segundo plano</h3>
+<ul class="hw-list">
+<li>Las conexiones siguen abiertas cuando sales de la app, con una notificación que lo indica. Desconectar en la notificación termina la conexión.</li>
+<li>Las macros repetitivas se detienen cuando la app sale de la pantalla.</li>
+<li>En nuestra tablet con la pantalla apagada 10 minutos y el ahorro de batería de Android (Doze) forzado, recibiendo una línea por segundo, llegaron todas las líneas: Wi-Fi TCP 627 de 627, Wi-Fi UDP 626 de 626, Bluetooth Classic 626 de 626, Bluetooth LE 627 de 627. USB: todavía sin medir.</li>
+<li>Cuando se cae una conexión Wi-Fi o Bluetooth, la app lo intenta otra vez sola a los 1, 3, 8, 18 y 48 segundos más o menos, después cada 30 segundos, y deja de intentarlo a los 5 minutos. En nuestra tablet se reconectó unos 5 segundos después de que volvió la Wi-Fi, y 2 segundos (Bluetooth Classic) u 8 segundos (Bluetooth LE) después de que volvió el Bluetooth.</li>
+<li>Cuando la red se pierde sin avisarle al teléfono (sin ningún error), la app lo notó a los 100 segundos más o menos mientras estaba en pantalla. Con la pantalla apagada puede tardar más de 2 minutos.</li>
+</ul>
+
+<h3>Velocidad</h3>
+<p>Medido en nuestro banco con la versión 2.5 el 17 y 18 de diciembre de 2026, en una Samsung Galaxy Tab A9+ (SM-X210, Android 16), con líneas de unos 26 bytes y la pantalla Gráfica abierta:</p>
+<table class="hw-table">
+<thead><tr><th scope="col">Conexión (el otro extremo)</th><th scope="col">Medido</th></tr></thead>
+<tbody>
+<tr><td>Serie por USB (clon de Arduino Nano con CH340)</td><td>Todavía sin medir. Lo agregaremos después de la prueba de hardware.</td></tr>
+<tr><td>Bluetooth Classic (Raspberry Pi 4)</td><td>3000 líneas/s, unos 79 KB/s, ninguna perdida. A 4000 o 5000 líneas/s, el lado que envía empieza a perder líneas.</td></tr>
+<tr><td>Bluetooth LE, Nordic UART (Raspberry Pi 4)</td><td>Unas 1700 líneas/s, unos 45 KB/s (MTU 517, PHY 1M, intervalo de conexión de 45 ms).</td></tr>
+<tr><td>Bluetooth LE, tipo HM-10 (Raspberry Pi 4)</td><td>873 líneas/s, unos 14 KB/s. Ese es el límite de nuestro servidor de prueba; los módulos HM-10 reales son más lentos.</td></tr>
+<tr><td>Bluetooth LE, un equipo que envía por indicaciones (Raspberry Pi 4)</td><td>Unas 43 líneas/s, unos 1,1 KB/s.</td></tr>
+<tr><td>Wi-Fi, TCP (Raspberry Pi 4)</td><td>20&nbsp;000 líneas/s, unos 525 KB/s, ninguna perdida. Eso es lo máximo que puede enviar nuestro emisor de prueba, así que el límite real es más alto.</td></tr>
+<tr><td>Wi-Fi, UDP (Raspberry Pi 4)</td><td>20&nbsp;000 líneas/s, unos 530 KB/s, ninguna perdida. Eso es lo máximo que puede enviar nuestro emisor de prueba, así que el límite real es más alto.</td></tr>
+</tbody>
+</table>
+<p>Estos números salen de una sola tablet y un solo equipo de prueba. Con otros teléfonos, tablets y placas serán distintos.</p>
+<p>El límite es la conexión, no la app: en la tablet, el decodificador de la app procesó 1&nbsp;180&nbsp;588 líneas por segundo, y en una prueba de 60 segundos a 228 KB/s no se perdió nada.</p>
+<p>Los datos que el teléfono no alcanza a procesar se cuentan y se muestran ("Datos perdidos: <var>N</var> bytes"); nunca se pierden en silencio. Lo probamos con una avalancha de 14 MB/s: la app dijo "Datos perdidos" con la cantidad de bytes y siguió funcionando.</p>
+
+<h3>No compatible</h3>
+<ul class="hw-list">
+<li>iPhone y iPad.</li>
+<li>Modbus (previsto para la versión 3.0).</li>
+<li>Usar la app en equipos conectados a una persona.</li>
+</ul>
+
+<h3>Sin probar</h3>
+<p>El hardware y las versiones de Android que no están en nuestro banco están sin probar: los listamos como sin probar y nunca los damos por probados. En un dispositivo, solo probamos la Samsung Galaxy Tab A9+ con Android 16. Todo lo que está en "Debería funcionar" del paso 3 está sin probar.</p>
+
+<p class="hw-warn"><strong>No apto para uso médico:</strong> no lo uses en equipos conectados a una persona.</p>
+</div></section>
+
+<!-- Paso 6: la app en Google Play. Enlace simple, sin parámetros de seguimiento; nada sobre artículos pagos. -->
+<section class="soft"><div class="wrap">
+<h2 id="app"><span class="hw-n">6</span>Descarga la app</h2>
+<p>USB Terminal++ está en Google Play, para teléfonos y tablets Android.</p>
+<p><a class="btn dark" href="https://play.google.com/store/apps/details?id=com.jorgegiance.usbtesting">USB Terminal++ en Google Play</a></p>
+<p class="small">Preguntas, o un equipo que no funciona: <a href="mailto:hello@autonomy-lab.com">hello@autonomy-lab.com</a>. En la app, "Informar un problema" empieza el correo con la versión de la app, el teléfono y la conexión en uso.</p>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div><strong>Autonomy Lab</strong><br>Formación en controles y colocación de técnicos.<br>Área de Tampa Bay, Florida · <a href="mailto:hello@autonomy-lab.com">hello@autonomy-lab.com</a></div><nav><a href="/es/formacion">Formación</a><a href="/es/contratar">Contratar</a><a href="/privacy/website">Privacidad (EN)</a><a href="/es/privacy/usb-terminal">Privacidad de USB Terminal++</a></nav></div></footer>
+</body>
+</html>

@@ -35,6 +35,11 @@ Candidate data is personal data: keep it in Netlify/email or the private tracker
 
 ## Pages other systems depend on — do not move or rename
 - `/privacy/space-weather-tracker` and `/privacy/usb-terminal`: linked from Google Play (App content > Privacy policy) and from inside both Android apps.
+- `/es/privacy/usb-terminal`: the Spanish twin of `/privacy/usb-terminal` (same content; change both together). Linked from
+  the English page and from `/es/usb-terminal/hardware`; Google Play and the app link the English one.
+- `/usb-terminal/hardware` and `/es/usb-terminal/hardware`: opened directly by the USB Terminal++ app (2.5 and later,
+  "Which adapter do I need?" and "Hardware that works"). Their measured numbers are the 2.5 build's (Dec 17 and 18, 2026);
+  USB serial is still "not measured yet" there until the hardware test.
 - `/privacy/cnc` (CNC Control) and `/privacy/soundbench` (SoundBench): added Dec 18 2026 for their Play listings and in-app links. English only for now. SoundBench's page has no ads or payments section: add one before either ships.
 - `/privacy/bloom-and-bite`, `/terms/bloom-and-bite` and `/bloom-and-bite/delete-account`: linked from Google Play and from the game Bloom & Bite. Each page is in English and Spanish (`#es`).
 - `/privacy/website`: linked from every form.

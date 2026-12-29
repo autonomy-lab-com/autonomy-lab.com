@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://autonomy-lab.com/privacy/usb-terminal">
+<link rel="alternate" hreflang="en" href="https://autonomy-lab.com/privacy/usb-terminal">
+<link rel="alternate" hreflang="es" href="https://autonomy-lab.com/es/privacy/usb-terminal">
 <link rel="icon" href="/images/alab_logo.png">
-<title>USB Terminal (Open Accessory) – Privacy Policy</title>
+<title>USB Terminal++ – Privacy Policy</title>
 <style>
   body { font: 16px/1.55 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1d1d1f; }
   h1 { font-size: 1.6rem; margin-bottom: .2rem; }
@@ -14,33 +16,45 @@
 </style>
 </head>
 <body>
-<p class="muted"><a href="/privacy/">Privacy policies</a> · <a href="/">Autonomy Lab</a></p>
-<h1>USB Terminal (Open Accessory) – Privacy Policy</h1>
-<p class="muted">Effective November 29, 2026. Applies to the Android app USB Terminal (Open Accessory) (package com.jorgegiance.usbtesting), published on Google Play by Jorge Prado.</p>
+<p class="muted"><a href="/privacy/">Privacy policies</a> · <a href="/">Autonomy Lab</a> · <a href="/es/privacy/usb-terminal" hreflang="es" lang="es">Español</a></p>
+<h1>USB Terminal++ – Privacy Policy</h1>
+<p class="muted">Effective December 29, 2026, for version 2.5. Applies to the Android app USB Terminal++ (formerly USB Terminal (Open Accessory); package com.jorgegiance.usbtesting), published on Google Play by Jorge Prado.</p>
 
 <h2>Summary</h2>
-<p>The app has no account, no ads and no analytics. It doesn't send your personal information or your USB data to us, and we don't sell or share it.</p>
+<p>The app collects no data and shares no data. It has no account, no ads and no analytics. It doesn't send your personal information or your device data to us, and we don't sell or share it.</p>
 
-<h2>USB data</h2>
-<p>Data you send and receive over USB (serial adapters, Arduino boards, Android Open Accessory hosts such as a Raspberry Pi) is processed on your device to show it in the terminal and the chart. The app never uploads it.</p>
+<h2>Device data</h2>
+<p>Data you send and receive over USB (serial adapters, Arduino boards, Android Open Accessory hosts such as a Raspberry Pi), Bluetooth (paired serial modules and Bluetooth LE devices) or the network (TCP and UDP connections) goes only between your phone and your own devices, at the addresses you enter. It is processed on your phone to show it in the terminal and the chart, and never sent to us.</p>
+
+<h2>Bluetooth</h2>
+<p>On Android 12 and later the app asks for the "Nearby devices" permission when you use its Bluetooth tab. It uses it only to list the devices you have already paired, to scan for Bluetooth LE devices when you tap Scan, and to connect to the one you choose. The app tells Android it never uses Bluetooth scans to find your location ("never for location").</p>
+
+<h2>Bluetooth LE scanning</h2>
+<p>The app scans for Bluetooth LE devices only when you tap Scan, for 10 seconds or until you stop it. The names and signal strengths it finds are shown on your screen; they aren't saved or sent anywhere. On Android 6 to 11, Android requires the location permission to scan for Bluetooth LE devices, so the app asks for it only when you tap Scan. The app reads no location: it never asks Android where you are.</p>
+
+<h2>Links in the background</h2>
+<p>While a link is connected, connecting or reconnecting, the app keeps it open when you leave the app, with a foreground service and an ongoing notification that says so ("Connected to …") and has a Disconnect button. On Android 13 and later the app asks once for permission to show notifications; if you refuse, the link still works. The service and its notification only keep the link open on your phone: no data leaves the phone because of them.</p>
+
+<h2>Saved connections</h2>
+<p>The addresses and ports of the network connections you save, and the names and addresses of the Bluetooth LE devices you've connected to (so you can reconnect without a scan), are stored only on your phone. So are the options you set for each saved device, such as reconnecting automatically. If you use Android's device backup, Android may include these saved devices and their options in your backup; session logs are kept out of it.</p>
 
 <h2>Session logs and files you save</h2>
-<p>If you turn on session logging, logs are saved in the app's own storage on your device and are deleted when you uninstall the app. A log leaves that storage only when you choose to: "Save log as" writes a copy where you pick, and "Share" sends it to the app you pick. The Raspberry Pi host script is saved to your Downloads folder or shared the same way, only when you ask.</p>
+<p>If you turn on session logging, logs are saved in the app's own storage on your phone and are deleted when you uninstall the app. They are left out of Android's backup and device transfer. A log leaves the app's storage only when you choose to: "Save log as" writes a copy where you pick, and "Share" sends it to the app you pick. CSV files you export (a session's messages as a spreadsheet file) are saved or shared the same way, only by you. The Raspberry Pi host script and the Arduino program are saved to your Downloads folder or shared the same way, only when you ask.</p>
 
 <h2>Information stored on your device</h2>
-<p>Your settings, macros and command history are stored only on your device. If you use Android's device backup, Android may include them in your backup.</p>
+<p>Your settings, macros, command history and saved connections are stored only on your phone. If you use Android's device backup, Android may include them in your backup (session logs are excluded).</p>
 
 <h2>Internet access</h2>
-<p>The app uses the internet only for Google Play's in-app update and in-app review features. Google may collect information such as device details and your IP address when these run, as described in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+<p>The app uses the internet for three things: Google Play's in-app update and in-app review features; the network connections you make to your own devices; and the "Hardware that works" and "Which adapter do I need?" links, which open our hardware page on autonomy-lab.com in your browser. The app counts nothing about these links; your visit to our website is covered by the <a href="/privacy/website">website privacy policy</a>. Google may collect information such as device details and your IP address when its update and review features run, as described in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
 
 <h2>Email</h2>
-<p>"Report a Bug", "Request a Feature" and "General Contact" open your email app with a draft. A bug report draft includes the app version, Android version and device model. Nothing is sent unless you send the email, and we use what you send only to reply and improve the app.</p>
-
-<h2>Notifications</h2>
-<p>USB connection and timeout notifications are created on your device.</p>
+<p>"Report a problem", "Suggest an idea" and "Contact us" open your email app with a draft to hello@autonomy-lab.com. Every draft starts with the app version, the Android version, the phone model and the kind of link in use (for example "USB serial, Ch34x, 115200 8N1", "Bluetooth" or "not connected"); it never includes addresses such as IP or Bluetooth addresses or host names. Nothing is sent unless you send the email, and we use what you send only to reply and improve the app.</p>
 
 <h2>Payments</h2>
-<p>The app has no purchases today. If optional tips or paid features are added, they will go through Google Play Billing, processed by Google. We never receive your payment details.</p>
+<p>The app has no purchases today. If paid features are added, they will go through Google Play Billing, processed by Google. We never receive your payment details.</p>
+
+<h2>Age range</h2>
+<p>From version 2.5.1, where the law requires it, the app asks Google Play for your age range when it opens. The range is read on your phone only: it isn't stored, and it is never sent to us or to anyone else. Nothing in the app depends on it.</p>
 
 <h2>Children</h2>
 <p>The app isn't directed at children under 13, and we don't knowingly collect information from children.</p>
@@ -49,6 +63,6 @@
 <p>If this policy changes, the new version will be posted at this address with a new effective date.</p>
 
 <h2>Contact</h2>
-<p>Questions: <a href="mailto:jpgiance@gmail.com">jpgiance@gmail.com</a></p>
+<p>Questions: <a href="mailto:hello@autonomy-lab.com">hello@autonomy-lab.com</a></p>
 </body>
 </html>

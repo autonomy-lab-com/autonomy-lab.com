@@ -127,7 +127,7 @@ section.notice { padding: 14px 0; background: #fff6e2; border-bottom: 1px solid 
 .hw-toc { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin: 0 0 36px; max-width: 720px; }
 .hw-toc ol { margin: 6px 0 0; padding-left: 22px; }
 .hw-toc li { margin: 4px 0; }
-.hw-toc a { display: inline-block; }
+.hw-toc a { padding: 3px 0; }
 /* The step number in front of each h2 */
 .hw-n { display: inline-block; min-width: 1.45em; padding: 0 .2em; margin-right: 8px; border-radius: 999px; background: var(--green); color: #fff; font-size: .8em; line-height: 1.45em; text-align: center; vertical-align: .08em; }
 .hw h3 { margin-top: 28px; }

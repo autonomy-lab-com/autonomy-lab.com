@@ -263,6 +263,7 @@
     again.type = "button";
     again.addEventListener("click", function () {
       start();
+      if (root.scrollIntoView) { root.scrollIntoView({ block: "start" }); }
       document.getElementById("quiz-question").focus({ preventScroll: true });
     });
     root.appendChild(again);

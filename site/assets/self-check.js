@@ -177,6 +177,7 @@
 
     var question = el("p", "quiz-q", item.source[lang].q);
     question.id = "quiz-question";
+    question.tabIndex = -1;
     root.appendChild(question);
 
     var list = el("div", "quiz-options");
@@ -193,8 +194,12 @@
     });
     root.appendChild(list);
 
-    /* Keep the question in view on phones, where the previous question may have been scrolled. */
-    if (index > 0 && root.scrollIntoView) { root.scrollIntoView({ block: "start" }); }
+    /* Keep the question in view on phones, where the previous question may have been scrolled. The button
+       just pressed is gone, so move the keyboard (and screen reader) to the new question. */
+    if (index > 0) {
+      if (root.scrollIntoView) { root.scrollIntoView({ block: "start" }); }
+      question.focus({ preventScroll: true });
+    }
   }
 
   /** Draw the results and reveal the form with the score filled in. */
@@ -206,7 +211,9 @@
     var level = share >= 0.8 ? 2 : (share >= 0.5 ? 1 : 0);
 
     root.textContent = "";
-    root.appendChild(el("p", "quiz-score", fill(TEXT.scoreOf, { right: right, total: total })));
+    var score = el("p", "quiz-score", fill(TEXT.scoreOf, { right: right, total: total }));
+    score.tabIndex = -1;
+    root.appendChild(score);
     root.appendChild(el("p", "quiz-level", TEXT.levels[level]));
 
     /* Per-topic bars. `summary` is also what gets sent in the form, in plain text. */
@@ -254,7 +261,10 @@
     var hasMore = bank.questions.length > (bank.perTopic || 3) * bank.topics.length;
     var again = el("button", "btn dark", hasMore ? TEXT.again : TEXT.retry);
     again.type = "button";
-    again.addEventListener("click", start);
+    again.addEventListener("click", function () {
+      start();
+      document.getElementById("quiz-question").focus({ preventScroll: true });
+    });
     root.appendChild(again);
 
     /* Hand the result to the form. The person still decides whether to send it. */
@@ -266,6 +276,7 @@
       form.hidden = false;
     }
     if (root.scrollIntoView) { root.scrollIntoView({ block: "start" }); }
+    score.focus({ preventScroll: true });
   }
 
   /* Load the bank, then start. The path is absolute so the same script works from /es/ too. */

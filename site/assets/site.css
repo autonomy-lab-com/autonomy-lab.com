@@ -53,7 +53,7 @@ img { max-width: 100%; height: auto; }
 section { padding: 56px 0; }
 section.soft { background: var(--bg-soft); }
 h2 { font-size: 28px; margin: 0 0 12px; color: var(--green-dark); }
-h3 { font-size: 20px; margin: 0 0 8px; color: var(--green-dark); }
+h3, .grid .card h2 { font-size: 20px; margin: 0 0 8px; color: var(--green-dark); }
 .lead { color: var(--muted); max-width: 720px; margin: 0 0 28px; }
 .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
@@ -85,7 +85,7 @@ form.card { padding: 28px; }
 .site-footer { background: var(--green-dark); color: #cfdcd3; padding: 36px 0; font-size: 15px; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
 .site-footer a { color: #fff; }
-.site-footer nav a { margin-right: 14px; }
+.site-footer nav a { display: inline-block; margin-right: 14px; } /* full line height, so each link is at least 24px tall to tap */
 
 /* Notice strip: one-line announcements (for example the next workshop) placed under a page hero. */
 section.notice { padding: 14px 0; background: #fff6e2; border-bottom: 1px solid #f1dfb4; font-size: 16px; }
@@ -96,6 +96,7 @@ section.notice { padding: 14px 0; background: #fff6e2; border-bottom: 1px solid 
 
 /* Self-check quiz (site/self-check.html, site/es/autoevaluacion.html, assets/self-check.js) */
 .quiz { max-width: 720px; }
+.quiz-q:focus, .quiz-score:focus { outline: none; } /* focused by the script only, so the next Tab lands on the first answer */
 .quiz-progress { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 0 0 8px; }
 .quiz-progress span { display: block; height: 100%; width: 0; background: var(--green); transition: width .2s; }
 .quiz-count { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
@@ -126,6 +127,7 @@ section.notice { padding: 14px 0; background: #fff6e2; border-bottom: 1px solid 
 .hw-toc { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin: 0 0 36px; max-width: 720px; }
 .hw-toc ol { margin: 6px 0 0; padding-left: 22px; }
 .hw-toc li { margin: 4px 0; }
+.hw-toc a { display: inline-block; }
 /* The step number in front of each h2 */
 .hw-n { display: inline-block; min-width: 1.45em; padding: 0 .2em; margin-right: 8px; border-radius: 999px; background: var(--green); color: #fff; font-size: .8em; line-height: 1.45em; text-align: center; vertical-align: .08em; }
 .hw h3 { margin-top: 28px; }

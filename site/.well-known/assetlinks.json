@@ -5,6 +5,9 @@
       "namespace": "android_app",
       "package_name": "com.autonomy_lab.bloomandbite",
       "sha256_cert_fingerprints": [
+        "9E:CD:65:02:37:CD:E2:CF:0B:12:CA:9D:71:94:B0:B6:83:0F:56:63:E0:8E:62:DB:A7:7B:B9:EF:6F:A1:FA:F4",
+        "21:2B:99:D0:79:6B:0E:3A:DD:6B:5E:53:CF:00:C6:B1:CE:0C:1B:56:E0:AB:2E:5E:C0:23:91:66:5B:47:DC:E2",
+        "C3:C7:32:EE:DA:7D:7C:52:3A:13:A4:3F:C3:23:8D:F8:D8:D7:35:8D:C3:AD:BC:36:67:2E:64:66:BC:E3:A8:AD",
         "C5:0F:59:72:A8:8E:0E:FE:ED:83:B9:07:DD:CD:AD:A9:49:17:CC:F4:5B:B0:2E:3C:54:7B:DB:3A:DF:D0:6F:CE"
       ]
     }

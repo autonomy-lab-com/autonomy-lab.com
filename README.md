@@ -43,8 +43,10 @@ Candidate data is personal data: keep it in Netlify/email or the private tracker
 - `/privacy/cnc` (CNC Control) and `/privacy/soundbench` (SoundBench): added Dec 18 2026 for their Play listings and in-app links. English only for now. SoundBench's page has no ads or payments section: add one before either ships.
 - `/privacy/bloom-and-bite`, `/terms/bloom-and-bite` and `/bloom-and-bite/delete-account`: linked from Google Play and from the game Bloom & Bite. Each page is in English and Spanish (`#es`).
 - `/privacy/website`: linked from every form.
-- `/.well-known/assetlinks.json` and `/c/*`: Bloom & Bite's challenge links. The file lists the signing keys Android accepts. It holds only the
-  DEBUG key for now: add the release key's SHA-256 (Play Console > App integrity) before the game ships, and take the debug one out.
+- `/.well-known/assetlinks.json` and `/c/*`: Bloom & Bite's challenge links. The file lists the signing keys Android accepts. The first three are
+  Google's signing keys for the game (Play Console > Protected with Play > App signing > Copy all certificate fingerprints, added Dec 30 2026;
+  all three are needed, for newer and older phones). The last one, `C5:0F:...`, is the DEBUG key of George's Mac: take it out once everyone
+  tests through Google Play.
 
 ## Accounts
 Domain at Squarespace (auto-renew, locked), DNS at Squarespace, hosting on Netlify (team `labautonomy`), code in the GitHub organization `autonomy-lab-com`.
